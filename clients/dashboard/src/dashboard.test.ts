@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { buildLiveRequest, canViewDashboard, feedReducer, initialFeed, stats, type FeedTurn } from "./dashboard";
+import { describe, expect, it, vi } from "vitest";
+import { buildLiveRequest, canViewDashboard, feedReducer, initialFeed, stats, streamLive, type FeedTurn } from "./dashboard";
 
 function token(payload: object): string {
   const b64 = (o: object) => btoa(JSON.stringify(o)).replace(/=+$/, "").replace(/\+/g, "-").replace(/\//g, "_");
@@ -99,5 +99,22 @@ describe("buildLiveRequest", () => {
     const on = buildLiveRequest("https://api", "tok", true);
     expect(on.url).toBe("https://api/admin/live?prompts=true");
     expect((on.init.headers as Record<string, string>).Authorization).toBe("Bearer tok");
+  });
+});
+
+describe("steps for the flow map", () => {
+  const step = { turn_id: "t1", seq: 7, at: 1, step: "model_called", component: "model", elapsed_ms: 3 };
+
+  it("streamLive yields a step", async () => {
+    const body = `event: step\ndata: ${JSON.stringify(step)}\n\nevent: unknown\ndata: {}\n\n`;
+    vi.stubGlobal("fetch", async () => new Response(body, { status: 200 }));
+    const got = [];
+    for await (const m of streamLive("https://api", "tok", false, new AbortController().signal)) got.push(m);
+    vi.unstubAllGlobals();
+    expect(got).toEqual([{ event: "step", data: step }]);
+  });
+
+  it("feedReducer leaves the state alone for a step", () => {
+    expect(feedReducer(initialFeed, { event: "step", data: step })).toBe(initialFeed);
   });
 });

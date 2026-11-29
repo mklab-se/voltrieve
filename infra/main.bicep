@@ -270,6 +270,7 @@ module dealerApp 'modules/dealer-app.bicep' = {
     mcpIdentifierIsUrl: mcpDoors && mcpDealerIdentifierIsUrl
     mcpIssuer: mcpDoors ? mcpIssuer : ''
     doorCities: mcpDoors ? dealerDoorCities : ''
+    corsOrigins: '${dashboard.outputs.url},http://localhost:5174'
   }
 }
 

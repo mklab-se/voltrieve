@@ -53,5 +53,15 @@ export function createMsalAuth(config: AppConfig): Auth {
         throw e;
       }
     },
+    async getTokenFor(scope, interactive = false) {
+      if (!account) throw new Error("Not signed in.");
+      const other = { scopes: [scope], account };
+      try {
+        return (await app.acquireTokenSilent(other)).accessToken;
+      } catch (e) {
+        if (interactive && e instanceof InteractionRequiredAuthError) return (await app.acquireTokenPopup(other)).accessToken;
+        throw e;
+      }
+    },
   };
 }

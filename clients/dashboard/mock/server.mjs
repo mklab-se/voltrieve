@@ -23,28 +23,84 @@ const SAMPLE = [
   ["loop", "What are your opening hours?", ["get_curated_answer"], []],
   ["hosted", "Call me on [phone] about a test drive of the Atlas", ["book_test_drive"], []],
 ];
+// Everything sent has one sequence number, as the API does. Steps hold names and numbers only.
+let seq = 0;
+const streams = new Set();
+const send = (event, data, filter = () => true) => {
+  for (const s of streams) if (filter(s)) s.res.write(`event: ${event}\ndata: ${JSON.stringify({ ...data, seq: ++seq })}\n\n`);
+};
+const later = (ms, fn) => setTimeout(fn, ms);
+
+/** One made-up turn, with the steps the API would send for it. */
+function playTurn(kind, n) {
+  const turn_id = `mock-${kind}-${n}`;
+  const at = Date.now() / 1000;
+  const step = (name, extra = {}) => send("step", { turn_id, at: Date.now() / 1000, step: name, component: "x", ...extra });
+  // As the API does: every entry of a turn is the whole entry so far, merged.
+  const base = { turn_id, at, user: "mock-user", kind: "message", prompt: null };
+  const turn = (data) => send("turn", Object.assign(base, data));
+  if (kind === "wipers") {
+    const prompt = "Turn on the wipers";
+    Object.assign(base, { backend: "loop", client: "car" });
+    for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+    step("backend_selected", { backend: "loop" });
+    step("model_called", { elapsed_ms: 40 });
+    later(300, () => { step("client_tool_requested", { tool: "set_wipers", elapsed_ms: 880 }); turn({ outcome: "client_tool" }); });
+    later(700, () => { turn({ outcome: "running" }); step("model_called", { elapsed_ms: 1010 }); });
+    later(1100, () => turn({ outcome: "answered", first_text_ms: 1400, duration_ms: 1720, tools: [], knowledge_bases: [], cost_sek: 0.03 }));
+    return;
+  }
+  if (kind === "versions") {
+    const prompt = "I want another car. Explain the Fjord versions and what they cost.";
+    Object.assign(base, { backend: "prompt", client: "web" });
+    for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+    step("backend_selected", { backend: "prompt" });
+    step("conversation_created", { elapsed_ms: 20 });
+    step("model_called", { elapsed_ms: 80 });
+    later(300, () => {
+      step("tools_parallel_started", { tools: ["search_voltrieve_docs", "get_prices"], elapsed_ms: 800 });
+      step("server_tool_called", { tool: "search_voltrieve_docs", elapsed_ms: 801 });
+      step("server_tool_called", { tool: "get_prices", elapsed_ms: 802 });
+    });
+    later(600, () => {
+      step("knowledge_base_retrieved", { knowledge_base: "voltrieve-kb", elapsed_ms: 980 });
+      step("server_tool_returned", { tool: "search_voltrieve_docs", duration_ms: 180, elapsed_ms: 982 });
+      step("server_tool_returned", { tool: "get_prices", duration_ms: 95, elapsed_ms: 990 });
+      step("model_called", { elapsed_ms: 1000 });
+    });
+    later(1000, () => turn({ outcome: "answered", first_text_ms: 2100, duration_ms: 2320, tools: ["search_voltrieve_docs", "get_prices"], knowledge_bases: ["voltrieve-kb"], cost_sek: 0.05 }));
+    return;
+  }
+  const [backend, prompt, tools, kbs] = SAMPLE[n % SAMPLE.length];
+  Object.assign(base, { user: randomUUID().slice(0, 12), backend, client: ["car", "web", "cli"][n % 3] });
+  for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+  step("backend_selected", { backend });
+  step("model_called", { elapsed_ms: 30 });
+  tools.forEach((tool, i) => later(200 + i * 100, () => { step("server_tool_called", { tool, elapsed_ms: 700 + i }); step("server_tool_returned", { tool, duration_ms: 120, elapsed_ms: 900 + i }); }));
+  later(1800, () => {
+    const first = backend === "hosted" ? 7000 + Math.random() * 3000 : 1500 + Math.random() * 2500;
+    turn({
+      outcome: tools[0] === "get_curated_answer" ? "curated" : "answered", first_text_ms: Math.round(first),
+      duration_ms: Math.round(first + 1500), tools, knowledge_bases: kbs, cost_sek: 0.02 + Math.random() * 0.08,
+    });
+    send("summary", { active_users: 2 + (n % 3), turns: 41 + n });
+    const [door, tool] = [["customer", "search_parts"], ["car", "honk"], ["operations", "service_health"], ["runa", "ask_runa"]][n % 4];
+    send("door", { id: n, at: Date.now() / 1000, door, tool, app: ["ChatGPT", "Claude", "VS Code"][n % 3], result: n % 5 ? "done" : "refused", elapsed_ms: 300 + n * 37 });
+  });
+}
+
+// MOCK_PACE: milliseconds between made-up turns (2500 by default). 0 sends none by itself: then
+// GET /mock/play?kind=wipers|versions|sample, or /mock/play?burst=30, sends them on demand.
+const PACE = Number(process.env.MOCK_PACE ?? 2500);
+let played = 0;
+if (PACE > 0) setInterval(() => streams.size && playTurn("sample", played++), PACE);
+
 function liveFeed(req, res, prompts) {
   res.writeHead(200, { ...CORS, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
-  const send = (event, data) => res.write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`);
-  let n = 0;
-  send("summary", { active_users: 3, turns: 41 });
-  const timer = setInterval(() => {
-    const [backend, prompt, tools, kbs] = SAMPLE[n % SAMPLE.length];
-    const turn_id = `mock-${n++}`;
-    const at = Date.now() / 1000;
-    send("turn", { turn_id, at, user: randomUUID().slice(0, 12), backend, client: ["car", "web", "cli"][n % 3], prompt: prompts ? prompt : null, kind: "message", outcome: "running" });
-    setTimeout(() => {
-      const first = backend === "hosted" ? 7000 + Math.random() * 3000 : 1500 + Math.random() * 2500;
-      send("turn", {
-        turn_id, outcome: tools[0] === "get_curated_answer" ? "curated" : "answered", first_text_ms: Math.round(first),
-        duration_ms: Math.round(first + 1500), tools, knowledge_bases: kbs, cost_sek: 0.02 + Math.random() * 0.08,
-      });
-      send("summary", { active_users: 2 + (n % 3), turns: 41 + n });
-      const [door, tool] = [["customer", "search_parts"], ["car", "honk"], ["operations", "service_health"], ["runa", "ask_runa"]][n % 4];
-      send("door", { id: n, at: Date.now() / 1000, door, tool, app: ["ChatGPT", "Claude", "VS Code"][n % 3], result: n % 5 ? "done" : "refused", elapsed_ms: 300 + n * 37 });
-    }, 1800);
-  }, 2500);
-  req.on("close", () => clearInterval(timer));
+  const stream = { res, prompts };
+  streams.add(stream);
+  res.write(`event: summary\ndata: ${JSON.stringify({ active_users: 3, turns: 41 })}\n\n`);
+  req.on("close", () => streams.delete(stream));
 }
 
 // GET /admin/insights: made-up totals, rounded to five. The real source has fewer people, a sample and gaps.
@@ -113,6 +169,14 @@ createServer((req, res) => {
       return;
     }
     liveFeed(req, res, req.url.includes("prompts=true"));
+    return;
+  }
+  if (req.method === "GET" && req.url?.startsWith("/mock/play")) {
+    const q = new URL(req.url, "http://mock").searchParams;
+    const burst = Number(q.get("burst") ?? 0);
+    if (burst > 0) for (let i = 0; i < Math.min(burst, 100); i++) later(Math.random() * 9000, () => playTurn(["wipers", "versions", "sample"][i % 3], played++));
+    else playTurn(q.get("kind") ?? "sample", played++);
+    res.writeHead(204, CORS).end();
     return;
   }
   if (req.method === "GET" && req.url?.startsWith("/admin/insights")) {

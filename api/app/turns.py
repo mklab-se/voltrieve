@@ -206,7 +206,14 @@ class Job:
 class _Run:
     """The events of one request: a queue the response drains, fed by a background task."""
 
-    def __init__(self, recorder: TurnRecorder | None = None, private: bool = False) -> None:
+    def __init__(
+        self,
+        recorder: TurnRecorder | None = None,
+        private: bool = False,
+        turn_id: str | None = None,
+        feed: LiveFeed | None = None,
+    ) -> None:
+        self._turn_id, self._feed = turn_id, feed  # where its steps go, for the flow map
         self.queue: asyncio.Queue[AgentEvent | None] = asyncio.Queue()
         self._start = time.perf_counter()
         self.held_tool_calls: AgentEvent | None = None
@@ -227,6 +234,11 @@ class _Run:
             # From the first private tool on, the rest of the request is private.
             self.private = self.private or event.data.get("private") is True
             self._record(event.data)
+            if self._feed is not None and self._turn_id is not None:
+                try:  # the flow map is never worth a request
+                    self._feed.publish_step(self._turn_id, event.data)
+                except Exception:
+                    logger.warning("A step was not sent to the flow map")
         if event.type == "client_tool_calls":
             # Held until the paused turn is stored, so a fast client never beats the store.
             self.held_tool_calls = event
@@ -310,7 +322,7 @@ class TurnService:
         # An expired turn runs nothing, and its turn id is client input: it stays off the feed.
         recorder = None if job.turn_expired else TurnRecorder(
             job.backend, self._model, user, cold_start=cold, kind=kind, client=job.client)
-        run = _Run(recorder, job.private)
+        run = _Run(recorder, job.private, *((None, None) if job.turn_expired else (job.turn_id, self.feed)))
         run.text = job.text
         if job.turn_expired:
             pass  # nothing to show

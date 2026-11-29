@@ -334,7 +334,7 @@ those JPEGs as they are.
 
 ## The operations dashboard
 
-Four views, from now to history. The first three are built on Application Insights, and the last on the table of the nightly job.
+Five views, from now to history. The first three are built on Application Insights, and the last on the table of the nightly job.
 
 | View | Where | Shows |
 |---|---|---|
@@ -342,6 +342,11 @@ Four views, from now to history. The first three are built on Application Insigh
 | Live Metrics | Application Insights, or the dashboard's **Live Metrics** link | Requests, response times and failures this second |
 | Workbook | Azure portal, **Voltrieve operations** in the resource group, or the dashboard's **History** link | Users per day, a map of where they connect from, first text median and p95 per backend, share over 10 s, tools, knowledge bases, outcomes, estimated cost per day and month against the 2000 SEK budget, errors, cold starts, two privacy checks, what people ask, and missing nights |
 | What people ask | The dashboard app, the second page (`#ask`), for the `Dashboard.View` role | What people ask about and how it went, from the [usage insights](#usage-insights) |
+| Flow map | The dashboard app, the third page (`#flow`), for the `Dashboard.View` role, and `Dealer.Manage` for the dealer's own door | Every request as it happens, drawn across a map of Voltrieve and slowed down to be followed ([the flow map](clients.md#the-flow-map)) |
+
+### Presenting with the flow map
+
+With one screen, show the car or the website full screen and do the demo. Then switch to the dashboard's **Flow map**: what happened while it was hidden plays from the first request, slowed down. Press **R** to see the last one again, **Space** to stop on a step and talk about it, and the arrow keys to step back and forth. Open the page before the demo: it shows what happens while it is open, and lists older turns only from their summary. Leave **Show prompts** off in front of an audience. To try it without Azure, run the mock with `MOCK_PACE=0 node clients/dashboard/mock/server.mjs` and `npm run dev:mock` in `clients/dashboard`, and send requests with `curl "http://localhost:8788/mock/play?kind=wipers"` (or `kind=versions`, or `burst=30`).
 
 **What our own code stores.** Each turn adds attributes to its `chat.turn` span: OpenTelemetry GenAI names
 (`gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`) and

@@ -102,7 +102,7 @@ function Workspace({ config, auth, session }: { config: AppConfig; auth: Auth; s
         tab={access === "allowed" ? tab : undefined}
         onTab={chooseTab}
       />
-      <Gate access={access} apiUrl={config.apiUrl} auth={auth} tab={tab} liveMetricsUrl={config.liveMetricsUrl} workbookUrl={config.workbookUrl} />
+      <Gate access={access} apiUrl={config.apiUrl} auth={auth} tab={tab} liveMetricsUrl={config.liveMetricsUrl} workbookUrl={config.workbookUrl} dealerUrl={config.dealerUrl} dealerScope={config.dealerScope} />
     </div>
   );
 }

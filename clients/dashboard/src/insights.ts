@@ -22,20 +22,22 @@ export interface Insights {
   weeks: { end: string; topic: string; conversations: number; people: number }[];
 }
 
-// The two tabs, kept in the address.
+// The tabs, kept in the address.
 
-export type Tab = "live" | "ask";
-export const TABS: [Tab, string][] = [["live", "Live"], ["ask", "What people ask"]];
+export type Tab = "live" | "ask" | "flow";
+export const TABS: [Tab, string][] = [["live", "Live"], ["ask", "What people ask"], ["flow", "Flow map"]];
 
 export function tabFromHash(hash: string): Tab {
-  return hash === "#ask" ? "ask" : "live";
+  return hash === "#ask" ? "ask" : hash === "#flow" ? "flow" : "live";
 }
 
 /** The tab a key moves to, or null for a key that moves nowhere. */
 export function nextTab(tab: Tab, key: string): Tab | null {
-  if (key === "ArrowLeft" || key === "ArrowRight") return tab === "live" ? "ask" : "live";
-  if (key === "Home") return "live";
-  return key === "End" ? "ask" : null;
+  const at = TABS.findIndex(([id]) => id === tab);
+  if (key === "ArrowRight") return TABS[(at + 1) % TABS.length][0];
+  if (key === "ArrowLeft") return TABS[(at + TABS.length - 1) % TABS.length][0];
+  if (key === "Home") return TABS[0][0];
+  return key === "End" ? TABS[TABS.length - 1][0] : null;
 }
 
 // The request.

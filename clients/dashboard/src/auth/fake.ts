@@ -27,5 +27,8 @@ export function createFakeAuth(): Auth {
       const payload = btoa(JSON.stringify({ roles: ["Chat.User", "Dashboard.View"] })).replace(/=+$/, "");
       return `dev.${payload}.fake`;
     },
+    async getTokenFor() {
+      return "dev.dealer.fake";
+    },
   };
 }

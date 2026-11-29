@@ -37,7 +37,7 @@ Most agent samples stop at "it answers". This one answers the questions you meet
 | --- | --- | --- |
 | [The car](docs/clients.md#the-car) | The driver | The assistant inside the car, with functions you see and hear, and a photo of a road sign |
 | [The website](docs/clients.md#the-website) | A signed-in customer | Asking Runa about your own car, with a photo if you have one |
-| [The operations dashboard](docs/clients.md#the-operations-dashboard) | Voltrieve employees | What happens in the service: users, times, cost, errors, and what people ask about |
+| [The operations dashboard](docs/clients.md#the-operations-dashboard) | Voltrieve employees | What happens in the service: users, times, cost, errors, what people ask about, and a [flow map](docs/clients.md#the-flow-map) that draws each request across the system |
 | [The CLI](docs/clients.md#the-cli) | Developers | A test tool for the API, on every backend, with the whole trace |
 | [The dealer page](docs/clients.md#the-dealer-page) | A Voltrieve representative | Stock, purchase orders and a live log, with a signing when a customer orders through Runa. In the car the same order is refused |
 
@@ -229,7 +229,7 @@ Not verified, for the dealer system and the orders:
 - The signing in Safari or Firefox (it was looked at in Chromium only) and after a real switch of tabs, and the masking of street addresses on real ones.
 - A token of Runa's own identity on the staff routes, other than in tests.
 
-Offline tests pass: `agent_core` 317, `api` 841, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 552, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 75, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 106, plus the 123 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
+Offline tests pass: `agent_core` 317, `api` 854, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 555, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 122, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 107, plus the 123 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
 
 Not verified:
 
@@ -248,6 +248,7 @@ Not verified:
 - Reading a small sign in a large photo: [a known limit](docs/attachments.md#the-known-limit).
 - A real browser sign-in with `voltrieve login` (its MSAL calls are tested against a fake).
 - A real sign-in as the tester.
+- The flow map against the deployed API: so far only against the mock in a browser, and the API's steps in tests. Not run: the routing suite before and after, the hosted agent's steps, the dealer log with its consent and CORS, and a rush of real requests.
 - Publishing to Teams and Microsoft 365.
 - Latency and cold-start figures.
 

@@ -7,7 +7,7 @@ import { Header } from "./components/Header";
 import type { Insights, InsightsRow, Source } from "./insights";
 
 const getToken = vi.fn(async () => "t");
-const auth: Auth = { kind: "fake", init: async () => null, signIn: async () => {}, signOut: async () => {}, getToken };
+const auth: Auth = { kind: "fake", init: async () => null, signIn: async () => {}, signOut: async () => {}, getToken, getTokenFor: getToken };
 
 function row(over: Partial<InsightsRow>): InsightsRow {
   return { cut: "all", client: "", topic: "", car_model: "", request_kind: "", result: "", group: "", conversations: 10, people: 10, ...over };
@@ -45,11 +45,12 @@ describe("the tabs", () => {
       <Header session={{ name: "A", username: "a" }} onSignOut={() => {}} theme="light" onToggleTheme={() => {}} tab={tab} onTab={() => {}} />,
     );
 
-  it("are two, and one is chosen and in the tab order", () => {
+  it("are three, and one is chosen and in the tab order", () => {
     const html = show("ask");
     expect(html).toContain("Live");
     expect(html).toContain("What people ask");
-    expect(html.match(/role="tab"/g)).toHaveLength(2);
+    expect(html).toContain("Flow map");
+    expect(html.match(/role="tab"/g)).toHaveLength(3);
     expect(html).toMatch(/id="tab-ask"[^>]*aria-selected="true"[^>]*tabindex="0"/i);
     expect(html).toMatch(/id="tab-live"[^>]*aria-selected="false"[^>]*tabindex="-1"/i);
   });

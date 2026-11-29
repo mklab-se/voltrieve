@@ -17,6 +17,8 @@ from dataclasses import dataclass, field
 from voltrieve_agent.events import AgentEvent
 from voltrieve_agent.private import mask_contacts
 
+from app.flow import step_entry
+
 # USD per million tokens: input, cached input, output (list prices, Global Standard, Sweden
 # Central, read 2026-11-05; scripts/model_costs.py uses the same table).
 PRICES = {
@@ -197,6 +199,10 @@ def _add(items: list[str], value: str | None) -> None:
         items.append(value)
 
 
+QUEUE_LIMIT = 200
+STEP_QUEUE_LIMIT = 150
+
+
 class LiveFeed:
     """The last turns, kept in memory only, and the dashboards streaming them.
 
@@ -214,6 +220,7 @@ class LiveFeed:
         self._turns_today = 0
         self._doors: deque[dict] = deque(maxlen=size)
         self._door_ids = itertools.count(1)
+        self._seq = itertools.count(1)  # one order for everything sent: turns, door calls and steps
 
     def publish(self, entry: dict) -> dict:
         turn_id = entry["turn_id"]
@@ -229,9 +236,10 @@ class LiveFeed:
             self._entries.popitem(last=False)
         if entry.get("user"):
             self._seen[entry["user"]] = self._clock()
+        sent = {**merged, "seq": next(self._seq)}
         for queue, show in list(self._subscribers):
-            if queue.qsize() < 200:  # a stalled dashboard never grows memory without bound
-                queue.put_nowait(("turn", _view(merged, show)))
+            if queue.qsize() < QUEUE_LIMIT:  # a stalled dashboard never grows memory without bound
+                queue.put_nowait(("turn", _view(sent, show)))
         return merged
 
     def publish_door(self, door: str, tool: str, app: str, result: str, elapsed_ms: int) -> dict:
@@ -239,10 +247,21 @@ class LiveFeed:
         entry = {"id": next(self._door_ids), "at": self._clock(), "door": door, "tool": tool, "app": app,
                  "result": result, "elapsed_ms": elapsed_ms}
         self._doors.append(entry)
+        sent = {**entry, "seq": next(self._seq)}
         for queue, _ in list(self._subscribers):
-            if queue.qsize() < 200:
-                queue.put_nowait(("door", entry))
+            if queue.qsize() < QUEUE_LIMIT:
+                queue.put_nowait(("door", sent))
         return entry
+
+    def publish_step(self, turn_id: str, data: dict) -> None:
+        """A step of a running turn, for the flow map. Kept nowhere, and the first thing a slow
+        dashboard loses, so a turn is never dropped for a step."""
+        if not self._subscribers:
+            return
+        entry = {**step_entry(turn_id, data), "seq": next(self._seq), "at": self._clock()}
+        for queue, _ in list(self._subscribers):
+            if queue.qsize() < STEP_QUEUE_LIMIT:
+                queue.put_nowait(("step", entry))
 
     def recent_doors(self) -> list[dict]:
         return list(self._doors)

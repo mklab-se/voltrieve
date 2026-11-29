@@ -191,7 +191,8 @@ def test_setup_grant_bodies(graph_mock, graph):
             (sps[env[k]], env["API_SP_OBJECT_ID"], "AllPrincipals", "access_as_user")
             for k in ("CLI_CLIENT_ID", "WEB_CLIENT_ID", "CAR_CLIENT_ID", "DASHBOARD_CLIENT_ID")
         ]
-        + [(sps[env["DEALER_SITE_CLIENT_ID"]], env["DEALER_SP_OBJECT_ID"], "AllPrincipals", "manage_as_user")]
+        + [(sps[env[k]], env["DEALER_SP_OBJECT_ID"], "AllPrincipals", "manage_as_user")
+           for k in ("DEALER_SITE_CLIENT_ID", "DASHBOARD_CLIENT_ID")]
     )
 
 
@@ -287,6 +288,14 @@ def test_car_and_dashboard_bodies_use_their_own_localhost_port():
         assert body["requiredResourceAccess"] == web["requiredResourceAccess"]
 
 
+def test_the_dashboard_body_may_also_ask_for_the_dealer_scope():
+    dash = apps.dashboard_application_body("api-id", "s", [], dealer=("dealer-id", "ds"))
+    web = apps.web_application_body("api-id", "s", [])
+    assert dash["requiredResourceAccess"] == web["requiredResourceAccess"] + [
+        {"resourceAppId": "dealer-id", "resourceAccess": [{"id": "ds", "type": "Scope"}]}
+    ]
+
+
 def test_setup_creates_car_and_dashboard_once_with_the_web_scope(graph_mock, graph):
     first = apps.setup(graph, "tid", "deployer-oid", DOMAIN, [])
     second = apps.setup(graph, "tid", "deployer-oid", DOMAIN, [])
@@ -295,12 +304,17 @@ def test_setup_creates_car_and_dashboard_once_with_the_web_scope(graph_mock, gra
     names = [a["displayName"] for a in graph_mock.applications.values()]
     assert names.count("voltrieve-car") == 1 and names.count("voltrieve-dashboard") == 1
     web = _app(graph_mock, "voltrieve-web")
-    for name in ("voltrieve-car", "voltrieve-dashboard"):
-        assert _app(graph_mock, name)["requiredResourceAccess"] == web["requiredResourceAccess"]
+    assert _app(graph_mock, "voltrieve-car")["requiredResourceAccess"] == web["requiredResourceAccess"]
+    # The dashboard also reads the dealer's live log, for the flow map.
+    assert _app(graph_mock, "voltrieve-dashboard")["requiredResourceAccess"] == web["requiredResourceAccess"] + [
+        {"resourceAppId": first["DEALER_CLIENT_ID"],
+         "resourceAccess": [{"id": first["DEALER_SCOPE_ID"], "type": "Scope"}]}
+    ]
     assert _app(graph_mock, "voltrieve-car")["spa"]["redirectUris"] == ["http://localhost:5175"]
     assert _app(graph_mock, "voltrieve-dashboard")["spa"]["redirectUris"] == ["http://localhost:5174"]
     # Each client has its own service principal and admin consent for the scope, and the dealer page for its own.
-    assert len(graph_mock.grants) == 5
+    # The dashboard has one more, for the dealer's scope.
+    assert len(graph_mock.grants) == 6
 
 
 def test_setup_passes_car_and_dashboard_redirect_uris(graph_mock, graph):

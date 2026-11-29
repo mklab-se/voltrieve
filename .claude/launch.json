@@ -20,6 +20,12 @@
       "port": 8788
     },
     {
+      "name": "dashboard-mock-api-quiet",
+      "runtimeExecutable": "env",
+      "runtimeArgs": ["MOCK_PACE=0", "node", "clients/dashboard/mock/server.mjs"],
+      "port": 8788
+    },
+    {
       "name": "dashboard-dev-mock",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "clients/dashboard", "run", "dev:mock"],

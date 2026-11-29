@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     table_name: str = "dealer"
     site_client_id: str = ""
     site_dir: str = "/srv/site"  # the built page
+    # Pages on other origins that may read the staff routes: the dashboard's flow map. Comma separated.
+    cors_origins: str = ""
 
     # The MCP door (app/door.py). Without an address and a client id there is none.
     mcp_dealer_url: str = ""  # https://host, as callers see it
@@ -25,3 +27,7 @@ class Settings(BaseSettings):
     mcp_identifier_is_url: bool = False  # the address is the Application ID URI, else api://<client id>
     mcp_issuer: str = ""  # another authorization server to point to
     dealer_door_cities: str = ""  # whose city: "oid=City;oid=City", of people and applications
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]

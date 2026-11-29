@@ -10,7 +10,7 @@ function token(payload: object): string {
 }
 
 function authWith(accessToken: string): Auth {
-  return { kind: "fake", init: async () => null, signIn: async () => {}, signOut: async () => {}, getToken: async () => accessToken };
+  return { kind: "fake", init: async () => null, signIn: async () => {}, signOut: async () => {}, getToken: async () => accessToken, getTokenFor: async () => accessToken };
 }
 
 describe("a user without the Dashboard.View role", () => {

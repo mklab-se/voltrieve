@@ -32,3 +32,15 @@ describe("readConfig", () => {
     expect(readConfig({ VITE_API_URL: "http://m", VITE_DEV_FAKE_AUTH: "true" }, false).ok).toBe(false);
   });
 });
+
+describe("the dealer log for the flow map", () => {
+  it("is read when both values are set", () => {
+    const r = readConfig({ ...full, VITE_DEALER_URL: "https://dealer", VITE_DEALER_SCOPE: "api://d/manage_as_user" }, false);
+    expect(r).toMatchObject({ ok: true, config: { dealerUrl: "https://dealer", dealerScope: "api://d/manage_as_user" } });
+  });
+
+  it("is left out when one is missing", () => {
+    const r = readConfig({ ...full, VITE_DEALER_URL: "https://dealer" }, false);
+    expect(r.ok && [r.config.dealerUrl, r.config.dealerScope]).toEqual([undefined, undefined]);
+  });
+});

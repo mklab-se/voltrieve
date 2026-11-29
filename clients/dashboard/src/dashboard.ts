@@ -3,6 +3,8 @@ import { createSseParser } from "./sse";
 /** One turn on the live feed, as GET /admin/live sends it. The prompt is null unless asked for. */
 export interface FeedTurn {
   turn_id: string;
+  /** The order of everything the feed sends. Absent on the recent turns sent when the stream opens. */
+  seq?: number;
   at: number;
   user: string;
   backend: string;
@@ -30,6 +32,23 @@ export interface DoorCall {
   elapsed_ms: number;
 }
 
+/** One step of a running turn, for the flow map. Names from the API's own lists ("other" for any
+ * other), and numbers. `seq` orders everything the feed sends. */
+export interface FeedStep {
+  turn_id: string;
+  seq: number;
+  at: number;
+  step: string;
+  component: string;
+  elapsed_ms?: number;
+  tool?: string;
+  tools?: string[];
+  knowledge_base?: string;
+  server?: string;
+  backend?: string;
+  duration_ms?: number;
+}
+
 export interface FeedSummary {
   active_users: number;
   turns: number;
@@ -45,6 +64,7 @@ export type FeedMessage =
   | { event: "summary"; data: FeedSummary }
   | { event: "turn"; data: FeedTurn }
   | { event: "door"; data: DoorCall }
+  | { event: "step"; data: FeedStep }
   | { event: "reset" }; // a new connection: the API sends the recent turns again
 
 export const FEED_SIZE = 50;
@@ -77,6 +97,7 @@ export async function checkAccess(auth: { getToken(): Promise<string> }): Promis
 export function feedReducer(state: FeedState, msg: FeedMessage): FeedState {
   if (msg.event === "reset") return { ...state, turns: [], doors: [] };
   if (msg.event === "summary") return { ...state, summary: msg.data };
+  if (msg.event === "step") return state; // only the flow map draws steps
   if (msg.event === "door") {
     if (state.doors.some((d) => d.id === msg.data.id)) return state;
     return { ...state, doors: [msg.data, ...state.doors].sort((a, b) => b.at - a.at).slice(0, DOOR_CALLS) };
@@ -152,7 +173,7 @@ export async function* streamLive(apiUrl: string, token: string, prompts: boolea
     const { value, done } = await reader.read();
     const messages = done ? parser.flush() : parser.feed(value);
     for (const m of messages) {
-      if (m.event === "summary" || m.event === "turn" || m.event === "door") yield { event: m.event, data: JSON.parse(m.data) } as FeedMessage;
+      if (m.event === "summary" || m.event === "turn" || m.event === "door" || m.event === "step") yield { event: m.event, data: JSON.parse(m.data) } as FeedMessage;
     }
     if (done) return;
   }

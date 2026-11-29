@@ -17,17 +17,19 @@ function answer(over: Partial<Insights> = {}): Insights {
 const auth = { getToken: async () => "tok" };
 
 describe("the tab in the address", () => {
-  it("is Live unless the hash is #ask", () => {
+  it("is Live unless the hash is #ask or #flow", () => {
     expect(tabFromHash("#ask")).toBe("ask");
+    expect(tabFromHash("#flow")).toBe("flow");
     expect(["", "#", "#live", "#ask2", "#code=abc"].map(tabFromHash)).toEqual(["live", "live", "live", "live", "live"]);
   });
 
   it("moves with the arrow keys, round the ends, and with Home and End", () => {
     expect(nextTab("live", "ArrowRight")).toBe("ask");
-    expect(nextTab("ask", "ArrowRight")).toBe("live");
-    expect(nextTab("live", "ArrowLeft")).toBe("ask");
+    expect(nextTab("ask", "ArrowRight")).toBe("flow");
+    expect(nextTab("flow", "ArrowRight")).toBe("live");
+    expect(nextTab("live", "ArrowLeft")).toBe("flow");
     expect(nextTab("ask", "Home")).toBe("live");
-    expect(nextTab("live", "End")).toBe("ask");
+    expect(nextTab("live", "End")).toBe("flow");
     expect(nextTab("live", "Enter")).toBeNull();
   });
 });

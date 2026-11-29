@@ -13,4 +13,7 @@ export interface Auth {
   signOut(): Promise<void>;
   /** A fresh access token for the Web API. */
   getToken(): Promise<string>;
+  /** Dashboard only, not in the web copy: a token for another resource (the dealer's live log).
+   * Silent unless `interactive`, which may open a popup. Never redirects. */
+  getTokenFor(scope: string, interactive?: boolean): Promise<string>;
 }

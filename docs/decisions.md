@@ -495,6 +495,12 @@ up in the indexes, so an invented title gets no link. Other choices:
   sources.
 - Curated answers carry no sources: they cite nothing.
 
+### The flow map draws the trace events the turn already makes
+
+The flow map needs the hops of each request, in order and live. Three ways were weighed. Application Insights already holds every hop, but its rows arrive one to three minutes late. The turn's summary on the live feed lists its tools without a backend change, but not their order or times, and a map that shows what really happened must not guess. So the API sends each trace event it already logs to the in-memory live feed as a `step`, from a fixed list of fields, with tool names checked against Voltrieve's own. Sending one is a dictionary and a `put_nowait`, so a request is never slower, and a slow dashboard loses steps before turns.
+
+The dealer's own door does not pass the API, so the page reads the dealer page's live log too. That takes CORS on the dealer service for the dashboard's address only, reading only, and a delegated permission to the dealer's `manage_as_user` with admin consent. The person still needs `Dealer.Manage`. The other way, the dealer service sending its door calls to the API, would add a call between the services for a demo page.
+
 ## Not recorded or not verified
 
 - Interactive website sign-in, and a real browser sign-in with `voltrieve login` (tested against a fake MSAL application).

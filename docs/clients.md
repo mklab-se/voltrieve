@@ -44,7 +44,8 @@ Not verified:
 - the dashboard's page "What people ask" against the deployed API in a browser,
 - that the notice's sentence about the nightly job is live in the deployed car and website,
 - the car in Safari or Firefox, on a slow or Windows computer, or with a screen reader,
-- whether a person hears the horn and the motor.
+- whether a person hears the horn and the motor,
+- the flow map against the deployed API and the dealer's live log: so far it was seen only with the mock.
 
 ## What the clients share
 
@@ -111,7 +112,7 @@ A photo goes with one message. When the message is sent, the photo moves from th
 
 ## The operations dashboard
 
-Its own app with its own sign-in. It has two pages, **Live** and **What people ask**, for users with the `Dashboard.View` role. The first shows the live feed and links to Live Metrics and the workbook. It also shows each call through an [MCP door](bring-your-own-ai.md) of the API as it comes: the door, the tool, the AI that called and the result, never what it asked. See [the runbook](runbook.md#the-operations-dashboard).
+Its own app with its own sign-in. It has three pages, **Live**, **What people ask** and the **Flow map**, for users with the `Dashboard.View` role. The first shows the live feed and links to Live Metrics and the workbook. It also shows each call through an [MCP door](bring-your-own-ai.md) of the API as it comes: the door, the tool, the AI that called and the result, never what it asked. See [the runbook](runbook.md#the-operations-dashboard).
 
 ![The live dashboard: users, messages, cost and first text per backend, and one card for each turn](images/dashboard.webp)
 
@@ -129,6 +130,36 @@ Only topics that at least five people share are there, and counts are rounded to
 ![The page What people ask, on Made up: about 315 people, the topic Charging opened with its groups, results and what people want](images/insights.webp)
 
 *What people ask, with mock data from `npm run mock` in `clients/dashboard`: the topics and numbers are invented by the mock server, and are no measurement.*
+
+### The flow map
+
+The third page (`#flow`) draws Voltrieve as a map and moves every request across it as it happens: the clients on the left, the API, the doors and the agent in the middle, Azure AI on the right, and the dealer system below. It is for showing people what the system does, in a room with one screen. The request itself runs as fast as ever. Only the picture is slowed down.
+
+- **One request at a time.** The camera moves to each hop, a packet travels it, and a panel says what happens in one sentence, with what it took in reality. "Turn on the wipers" goes from the car up to the agent, the model picks `set_wipers`, the call goes back down to the car, the car does it itself, and the answer comes back.
+- **Many at once.** When four or more wait, the map zooms out and shows the flow instead: small packets in parallel, and paths that grow warmer with use. The panel names the busiest path.
+- **Afterwards.** What arrives while the tab is hidden waits, and plays from the first when you come back, marked as delayed. **R** replays the last request, a click in the list replays any of them, **Space** pauses, and the arrow keys step back and forth.
+
+![The flow map: a tilted map of Voltrieve, a packet on its way from the agent to the Foundry model, and the panel "The model gets the question"](images/flow-map.webp)
+
+*One request on the flow map, with mock data. The times are made up, and the warm paths are left from the rush in the next picture.*
+
+![The flow map in flow mode: 39 requests, 13 in flight, the paths between the clients, the API, the agent and the model glowing warm](images/flow-map-flow.webp)
+
+*Many at once, with mock data: the busiest path is between the agent and the model.*
+
+```mermaid
+flowchart LR
+    T["A turn<br/>(any backend)"] -->|"trace event"| E["emit in turns.py"]
+    E -->|"log line, span"| AI["Application Insights"]
+    E -->|"publish_step<br/>names only"| F["LiveFeed<br/>in memory"]
+    F -->|"event: step"| L["/admin/live"]
+    D["Dealer service"] -->|"/staff/events<br/>kind and source"| M
+    L --> M["Flow map page<br/>hops, player, canvas"]
+```
+
+**Where the steps come from.** Every backend already makes a trace event for each hop of a turn: the model called, a tool called and returned, a knowledge base searched, a tool asked of the client. The API sends each one to the live feed as a `step`, beside the turns and door calls it already sends ([`flow.py`](https://github.com/mklab-se/voltrieve/blob/main/api/app/flow.py)). A step holds names from Voltrieve's own lists and numbers, never text: a tool name that Voltrieve does not define arrives as `other`, and the trace event's detail, arguments and search queries never leave. Steps are kept nowhere, and a dashboard that falls behind loses steps before it loses a turn. The page turns them into hops with one table ([`hops.ts`](https://github.com/mklab-se/voltrieve/blob/main/clients/dashboard/src/flowmap/hops.ts)). Door calls are drawn from the door call the feed already sends. A turn from before the page opened is listed from its summary, with its tools in order and no times, and is not played.
+
+**The dealer's own door.** Calls through the dealer's door never pass the API, so the page also follows the dealer page's own live log. That needs the `Dealer.Manage` role and a second token, for the dealer's scope, which the dashboard asks for after its own sign-in. Without it, the page says that dealer door calls are not drawn and offers to connect. From each log entry the page keeps only its kind and whether it came from Runa, a door or the staff page.
 
 ## The CLI
 

@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from voltrieve_doors import Doors, DoorTokenValidator, running
@@ -127,6 +128,13 @@ def create_app(
 
     doors = build_doors(app, settings, door_validator)
     app.add_middleware(Doors, doors=doors)
+    if settings.cors_origin_list:  # reading only: the dashboard's flow map follows the live log
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origin_list,
+            allow_methods=["GET"],
+            allow_headers=["Authorization"],
+        )
     app.add_middleware(RequestGuard)  # the outer one, so a call of the door has its correlation id and log line
     app.include_router(build_router(data))
     app.include_router(build_staff_router(data))

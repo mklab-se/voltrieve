@@ -25,6 +25,8 @@ param mcpIdentifierIsUrl bool = false
 param mcpIssuer string = ''
 @description('Whose dealer is whose: "object id=City;object id=City". Anyone else is refused.')
 param doorCities string = ''
+@description('Pages on other origins that may read the staff routes, comma separated: the dashboard\'s flow map.')
+param corsOrigins string = ''
 
 // The system-assigned identity is for service auth; the user-assigned one only pulls the image.
 // The caller must make this module depend on the pull identity's AcrPull assignment.
@@ -87,6 +89,7 @@ resource dealer 'Microsoft.App/containerApps@2026-07-01' = {
             { name: 'MCP_IDENTIFIER_IS_URL', value: mcpIdentifierIsUrl ? 'true' : 'false' }
             { name: 'MCP_ISSUER', value: mcpIssuer }
             { name: 'DEALER_DOOR_CITIES', value: doorCities }
+            { name: 'CORS_ORIGINS', value: corsOrigins }
             { name: 'ASPNETCORE_HTTP_PORTS', value: '8000' } // only used by the placeholder image
           ]
         }

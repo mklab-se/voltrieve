@@ -9,6 +9,9 @@ export interface AppConfig {
   /** Optional portal links on the dashboard. */
   liveMetricsUrl?: string;
   workbookUrl?: string;
+  /** The dealer service and its scope, for the flow map's dealer log. Both or neither. */
+  dealerUrl?: string;
+  dealerScope?: string;
 }
 
 export type ConfigResult = { ok: true; config: AppConfig } | { ok: false; missing: string[] };
@@ -33,6 +36,12 @@ export function readConfig(env: Env, isDev: boolean): ConfigResult {
       fakeAuth,
       liveMetricsUrl: env.VITE_LIVE_METRICS_URL?.trim() || undefined,
       workbookUrl: env.VITE_WORKBOOK_URL?.trim() || undefined,
+      ...dealer(env),
     },
   };
+}
+
+function dealer(env: Env): { dealerUrl?: string; dealerScope?: string } {
+  const dealerUrl = env.VITE_DEALER_URL?.trim(), dealerScope = env.VITE_DEALER_SCOPE?.trim();
+  return dealerUrl && dealerScope ? { dealerUrl, dealerScope } : {};
 }

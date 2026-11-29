@@ -131,8 +131,14 @@ def web_application_body(api_client_id: str, scope_id: str, redirect_uris: list[
     return _spa_application_body(api_client_id, scope_id, "http://localhost:5173", redirect_uris)
 
 
-def dashboard_application_body(api_client_id: str, scope_id: str, redirect_uris: list[str]) -> dict:
-    return _spa_application_body(api_client_id, scope_id, "http://localhost:5174", redirect_uris)
+def dashboard_application_body(
+    api_client_id: str, scope_id: str, redirect_uris: list[str], dealer: tuple[str, str] | None = None
+) -> dict:
+    """With dealer (its client id and scope id), the flow map may also read the dealer's live log."""
+    body = _spa_application_body(api_client_id, scope_id, "http://localhost:5174", redirect_uris)
+    if dealer is not None:
+        body["requiredResourceAccess"] += _required_access(*dealer)
+    return body
 
 
 def car_application_body(api_client_id: str, scope_id: str, redirect_uris: list[str]) -> dict:
@@ -354,12 +360,6 @@ def setup(
     car = ensure_application(
         g, "voltrieve-car", car_application_body(api["appId"], scope_id, car_redirect_uris or []), sleep
     )
-    dashboard = ensure_application(
-        g,
-        "voltrieve-dashboard",
-        dashboard_application_body(api["appId"], scope_id, dashboard_redirect_uris or []),
-        sleep,
-    )
     dealer = ensure_application(
         g,
         "voltrieve-dealer",
@@ -377,6 +377,15 @@ def setup(
         lambda: g.patch(
             f"/applications/{dealer['id']}",
             pre_authorized_body(dealer_scope_id, _dealer_scopes(dealer_scope_id)),
+        ),
+        sleep,
+    )
+    # After the dealer, whose scope its flow map may use.
+    dashboard = ensure_application(
+        g,
+        "voltrieve-dashboard",
+        dashboard_application_body(
+            api["appId"], scope_id, dashboard_redirect_uris or [], dealer=(dealer["appId"], dealer_scope_id)
         ),
         sleep,
     )
@@ -403,6 +412,8 @@ def setup(
         ensure_oauth2_grant(g, client_sp["id"], api_sp["id"], SCOPE_VALUE, sleep)
     # The dealer page may use the dealer's scope and nothing on the API.
     ensure_oauth2_grant(g, dealer_site_sp["id"], dealer_sp["id"], DEALER_SCOPE_VALUE, sleep)
+    # The dashboard may read the dealer's live log too, for its flow map. The person still needs Dealer.Manage.
+    ensure_oauth2_grant(g, dashboard_sp["id"], dealer_sp["id"], DEALER_SCOPE_VALUE, sleep)
 
     # Only the deployer sees the dashboard: it shows other people's prompts, masked.
     for role_id in (chat_role_id, book_role_id, dashboard_role_id, order_role_id):
