@@ -45,7 +45,7 @@ Not verified:
 - that the notice's sentence about the nightly job is live in the deployed car and website,
 - the car in Safari or Firefox, on a slow or Windows computer, or with a screen reader,
 - whether a person hears the horn and the motor,
-- the flow map against the deployed API and the dealer's live log: so far it was seen only with the mock.
+- the flow map in a signed-in browser against the deployed API, and the dealer's live log there. The feed's steps on all three backends, the dealer's CORS and a rush of 30 requests were run live from scripts ([`flow-map.txt`](https://github.com/mklab-se/voltrieve/blob/main/docs/evidence/flow-map.txt)).
 
 ## What the clients share
 

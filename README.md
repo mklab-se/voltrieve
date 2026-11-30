@@ -248,7 +248,7 @@ Not verified:
 - Reading a small sign in a large photo: [a known limit](docs/attachments.md#the-known-limit).
 - A real browser sign-in with `voltrieve login` (its MSAL calls are tested against a fake).
 - A real sign-in as the tester.
-- The flow map against the deployed API: so far only against the mock in a browser, and the API's steps in tests. Not run: the routing suite before and after, the hosted agent's steps, the dealer log with its consent and CORS, and a rush of real requests.
+- The flow map in a signed-in browser against the deployed API, and the dealer log there with its second token. Run live from scripts: the steps of all three backends on the feed, the dealer's CORS, the consent, 30 requests at once, and the routing suite before and after (`docs/evidence/flow-map.txt`).
 - Publishing to Teams and Microsoft 365.
 - Latency and cold-start figures.
 

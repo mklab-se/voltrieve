@@ -30,3 +30,5 @@ The usage insights, also from 2026-11-24:
 - `doors-privacy.txt`: a marker through every door and where it was not found, the car's remote control in a browser, and Runa while a door is busy.
 - `customer-door.txt`: a plain model with the customer door's tools against Runa on eight questions, from `scripts/customer_compare.py`.
 - `operations-door.txt`: two questions about operations, with the door and with Azure MCP Server, from `scripts/operations_compare.py`.
+
+From 2026-11-30: `flow-map.txt` is the flow map against the deployed system: the steps on the live feed for each backend, the dealer's CORS, a rush of 30 requests, and the routing suite before and after.

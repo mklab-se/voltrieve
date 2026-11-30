@@ -1,0 +1,91 @@
+The flow map against the deployed system, 2026-11-29 and 2026-11-30 (UTC). Made with scripts from the az CLI, so the
+Microsoft sign-in page and the page in a signed-in browser are not covered.
+
+Deploy
+  azd provision, scripts/deploy-agents.sh (6/6 checks), azd deploy api, azd deploy dealer, the dashboard
+  through scripts/deploy-web.sh. scripts/smoke.py afterwards: 10/10 checks passed.
+
+The deployed dashboard
+  The bundle has the Flow map tab, VITE_DEALER_URL and VITE_DEALER_SCOPE (api://<dealer>/manage_as_user).
+  Entra: the dashboard has admin consent for access_as_user on the API and manage_as_user on the dealer service.
+
+The dealer service's CORS
+  OPTIONS /staff/events from the dashboard's address    access-control-allow-origin: that address
+  OPTIONS /staff/events from https://evil.example       no access-control-allow-origin
+
+Steps on the live feed, one question per backend ("What does the Winter option pack contain?")
+  loop    token_validated, backend_selected, conversation_created, model_called, model_returned,
+          server_tool_called:search_voltrieve_docs, knowledge_base_retrieved:voltrieve-kb,
+          server_tool_returned:search_voltrieve_docs, model_called, model_returned, sources_resolved
+  prompt  token_validated, backend_selected, conversation_created, model_called, mcp_tool_called (server voltrieve-kb),
+          model_returned, sources_resolved
+  hosted  the same steps as the own loop
+  Fields outside the allowed list: none. 35 events, in sequence order.
+
+A rush: 30 questions at once, ten per backend (greetings, thanks, the assistant's name)
+  answered 30 of 30, the slowest in 7.6 s. All 30 turns ended on the feed, with 150 steps, in sequence order.
+
+The routing suite, three repeats, 423 turns each, before the deploy and after it
+  Before (the deployed system without the flow map):
+    backend group   runs  right  vain  missed  together  steps  calls  seconds
+    prompt  curated   27  100 %     0       0       n/a      1      1      1.2
+    prompt  none      24  100 %     0       0       n/a    1.0    0.0      1.2
+    prompt  docs      39  100 %     0       0       n/a      1      1      4.5
+    prompt  parts     27   88 %     3       0       n/a      1      1      4.7
+    prompt  both      12  100 %     0       0       0 %    1.0    2.0     10.2
+    prompt  stock      6  100 %     0       0       n/a    2.0    1.0      5.3
+    prompt  order      6  100 %     0       0       n/a    2.0    0.0      2.5
+    loop    curated   27  100 %     0       0       n/a      1      1      1.2
+    loop    none      24  100 %     0       0       n/a    1.0    0.0      1.0
+    loop    docs      39  100 %     0       0       n/a      2      1      3.9
+    loop    parts     27   96 %     1       0       n/a      2      1      4.3
+    loop    both      12  100 %     0       0     100 %    2.0    2.0      6.3
+    loop    stock      6  100 %     0       0       n/a    3.0    1.0      5.2
+    loop    order      6  100 %     0       0       n/a    2.0    0.0      2.1
+    hosted  curated   27  100 %     0       0       n/a      1      1      5.4
+    hosted  none      24  100 %     0       0       n/a    1.0    0.0      5.4
+    hosted  docs      39  100 %     0       0       n/a      2      1      8.3
+    hosted  parts     27  100 %     0       0       n/a      2      1      8.6
+    hosted  both      12  100 %     0       0     100 %    2.0    2.0     10.5
+    hosted  stock      6  100 %     0       0       n/a    3.0    1.0      9.7
+    hosted  order      6  100 %     0       0       n/a    2.0    0.0      6.6
+    Article numbers in the answers
+    
+    prompt  129 of 129 found, 30 of 30 answers complete, 0 invented
+    loop    129 of 129 found, 30 of 30 answers complete, 0 invented
+    hosted  129 of 129 found, 30 of 30 answers complete, 0 invented
+  After:
+    backend group   runs  right  vain  missed  together  steps  calls  seconds
+    prompt  curated   27  100 %     0       0       n/a      1      1      1.4
+    prompt  none      24  100 %     0       0       n/a    1.0    0.0      1.1
+    prompt  docs      39  100 %     0       0       n/a      1      1      4.5
+    prompt  parts     27   85 %     4       0       n/a      1      1      4.6
+    prompt  both      12  100 %     0       0       0 %    1.0    2.0      9.7
+    prompt  stock      6  100 %     0       0       n/a    2.0    1.0      5.4
+    prompt  order      6  100 %     0       0       n/a    2.0    0.0      2.4
+    loop    curated   27  100 %     0       0       n/a      1      1      1.3
+    loop    none      24  100 %     0       0       n/a    1.0    0.0      1.1
+    loop    docs      39  100 %     0       0       n/a      2      1      4.0
+    loop    parts     27   96 %     1       0       n/a      2      1      4.3
+    loop    both      12  100 %     0       0     100 %    2.0    2.0      6.4
+    loop    stock      6  100 %     0       0       n/a    3.0    1.0      5.8
+    loop    order      6  100 %     0       0       n/a    2.0    0.0      2.6
+    hosted  curated   27  100 %     0       0       n/a      1      1      5.5
+    hosted  none      24  100 %     0       0       n/a    1.0    0.0      5.4
+    hosted  docs      39  100 %     0       0       n/a      2      1      8.2
+    hosted  parts     27   96 %     1       0       n/a      2      1      8.2
+    hosted  both      12  100 %     0       0     100 %    2.0    2.0     10.9
+    hosted  stock      6  100 %     0       0       n/a    3.0    1.0      9.9
+    hosted  order      6  100 %     0       0       n/a    2.0    0.0      6.3
+    Article numbers in the answers
+    
+    prompt  129 of 129 found, 30 of 30 answers complete, 0 invented
+    loop    129 of 129 found, 30 of 30 answers complete, 0 invented
+    hosted  129 of 129 found, 30 of 30 answers complete, 0 invented
+  The times (median seconds per turn) are within half a second of each other in every group. The runs that were not right
+  are extra searches of the documents (wipers-fjord, mirror-no-side), known from earlier runs and different from run to
+  run. Both runs exit 1 for them. Publishing a step changes no route: it is a put_nowait on a queue.
+
+Not verified
+  The Flow map in a signed-in browser against the deployed API, the dealer log there with the second token,
+  and a real demo on one screen.
