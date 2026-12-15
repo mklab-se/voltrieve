@@ -27,6 +27,7 @@ The measures live in the semantic model, once. A report, the data agent and anyt
 | --- | --- |
 | Capacity | A paid F2 or higher. A trial capacity does not run data agents. Create it in an Azure subscription of the same tenant as Copilot Studio |
 | License | A Microsoft 365 Copilot license, and a user license for the person who builds the agent in Copilot Studio |
+| Power BI | Power BI Pro, Premium Per User or an individual Power BI trial for the person who creates the semantic model. A Free license can create the lakehouse on an F capacity, but not a Power BI item outside My workspace ([licenses](https://learn.microsoft.com/en-us/fabric/enterprise/licenses)) |
 | Account | The same account in Fabric and in Copilot Studio |
 | Roles | Fabric administrator for the tenant settings, and the right to create a capacity in Azure |
 | Tenant settings | Fabric data agent (off by default), Copilot and Azure OpenAI, and the XMLA endpoints |
@@ -117,7 +118,7 @@ CALCULATE([Cars Sold], SAMEPERIODLASTYEAR(dim_date[date]))
 
 Runa Share =
 DIVIDE(
-    CALCULATE([Cars Sold], fact_car_sales[channel] = "Runa"),
+    CALCULATE([Cars Sold], KEEPFILTERS(fact_car_sales[channel] = "Runa")),
     [Cars Sold]
 )
 
@@ -130,6 +131,8 @@ COUNTROWS(FILTER(fact_part_stock, fact_part_stock[pieces_in_stock] = 0))
 
 Parts Fitting = DISTINCTCOUNT(bridge_part_model[article])
 ```
+
+`Runa Share` keeps a filter on the channel that is already there (`KEEPFILTERS`). Without it, a row for the channel `Dealer` would divide Runa's sales by the dealer's and could show more than 100 percent. With it, that row is blank.
 
 One limit of this simple model: the parts stock cannot be filtered by car model, because the way there goes through the bridge table against the filter. "How many brake parts for the Fjord are in Malmö" needs a measure of its own or a relationship that filters both ways.
 
