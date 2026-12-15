@@ -1,0 +1,6 @@
+model_key,model_name,segment,platform,voltage,battery_kwh,range_km,peak_charge_kw,towing_kg,has_awd,base_price_sek,base_price_eur
+spark,Voltrieve Spark,city car,V1,400,42,310,95,0,False,289000,26500
+lumen,Voltrieve Lumen,hatchback,V1,400,61,455,135,750,True,379000,34500
+ragn,Voltrieve Ragn,crossover,V2,800,84,530,240,1800,True,549000,49900
+fjord,Voltrieve Fjord,estate,V2,800,84,575,240,2100,True,529000,47900
+atlas,Voltrieve Atlas,large SUV,V2,800,112,610,320,2500,True,749000,67900

@@ -2,6 +2,7 @@ import argparse
 from pathlib import Path
 
 from voltrieve_data.car_images import contact_sheet, generate_images, load_identities
+from voltrieve_data.fabric_tables import write_fabric_tables
 from voltrieve_data.generate import generate_all
 from voltrieve_data.load import load_catalog
 from voltrieve_data.parts_stock import DEFAULT_PARTS_STOCK
@@ -21,11 +22,17 @@ def main() -> None:
     img.add_argument("--catalog", type=Path, default=Path("data/voltrieve.yaml"))
     img.add_argument("--only", default="", help="comma-separated car slugs")
     img.add_argument("--out", type=Path, default=Path("data/design/images"))
+    fab = sub.add_parser("fabric", help="Write the tables of the Microsoft Fabric lab as CSV (no browser needed)")
+    fab.add_argument("--catalog", type=Path, default=Path("data/voltrieve.yaml"))
+    fab.add_argument("--out", type=Path, default=Path("data/generated"))
     args = parser.parse_args()
 
     if args.command == "generate":
         docs = generate_all(args.catalog, args.out, parts_stock_path=args.parts_stock)
         print(f"Generated {len(docs)} documents in {args.out}")
+    elif args.command == "fabric":
+        paths = write_fabric_tables(load_catalog(args.catalog), args.out)
+        print(f"Wrote {len(paths)} tables in {paths[0].parent}")
     elif args.command == "images":
         cars = load_identities(catalog=load_catalog(args.catalog))
         if args.only:

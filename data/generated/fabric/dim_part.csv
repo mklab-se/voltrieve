@@ -1,0 +1,760 @@
+article,part_name,category,fits_model_count
+VP-10007,"Brake disc, front left",Brakes,1
+VP-10020,"Brake disc, front left",Brakes,1
+VP-10033,"Brake disc, front left",Brakes,1
+VP-10046,"Brake disc, front left",Brakes,1
+VP-10059,"Brake disc, front left",Brakes,1
+VP-10072,"Brake disc, front left",Brakes,1
+VP-10085,"Brake disc, front left",Brakes,1
+VP-10098,"Brake disc, front right",Brakes,1
+VP-10111,"Brake disc, front right",Brakes,1
+VP-10124,"Brake disc, front right",Brakes,1
+VP-10137,"Brake disc, front right",Brakes,1
+VP-10150,"Brake disc, front right",Brakes,1
+VP-10163,"Brake disc, front right",Brakes,1
+VP-10176,"Brake disc, front right",Brakes,1
+VP-10189,"Brake pad set, front axle",Brakes,1
+VP-10202,"Brake pad set, front axle",Brakes,1
+VP-10215,"Brake pad set, front axle",Brakes,1
+VP-10228,"Brake pad set, front axle",Brakes,1
+VP-10241,"Brake pad set, front axle",Brakes,1
+VP-10254,"Brake pad set, front axle",Brakes,1
+VP-10267,"Brake pad set, front axle",Brakes,1
+VP-10280,"Brake caliper, front left",Brakes,1
+VP-10293,"Brake caliper, front left",Brakes,1
+VP-10306,"Brake caliper, front left",Brakes,1
+VP-10319,"Brake caliper, front left",Brakes,1
+VP-10332,"Brake caliper, front left",Brakes,1
+VP-10345,"Brake caliper, front left",Brakes,1
+VP-10358,"Brake caliper, front left",Brakes,1
+VP-10371,"Brake caliper, front right",Brakes,1
+VP-10384,"Brake caliper, front right",Brakes,1
+VP-10397,"Brake caliper, front right",Brakes,1
+VP-10410,"Brake caliper, front right",Brakes,1
+VP-10423,"Brake caliper, front right",Brakes,1
+VP-10436,"Brake caliper, front right",Brakes,1
+VP-10449,"Brake caliper, front right",Brakes,1
+VP-10462,"Caliper carrier, front left",Brakes,1
+VP-10475,"Caliper carrier, front left",Brakes,1
+VP-10488,"Caliper carrier, front left",Brakes,1
+VP-10501,"Caliper carrier, front left",Brakes,1
+VP-10514,"Caliper carrier, front left",Brakes,1
+VP-10527,"Caliper carrier, front left",Brakes,1
+VP-10540,"Caliper carrier, front right",Brakes,1
+VP-10553,"Caliper carrier, front right",Brakes,1
+VP-10566,"Caliper carrier, front right",Brakes,1
+VP-10579,"Caliper carrier, front right",Brakes,1
+VP-10592,"Caliper carrier, front right",Brakes,1
+VP-10605,"Caliper carrier, front right",Brakes,1
+VP-10618,"Brake hose, front left",Brakes,2
+VP-10631,"Brake hose, front left",Brakes,3
+VP-10644,"Brake hose, front right",Brakes,2
+VP-10657,"Brake hose, front right",Brakes,3
+VP-10670,"Pad wear sensor, front left",Brakes,3
+VP-10683,"Pad wear sensor, front right",Brakes,3
+VP-10696,"Caliper fitting kit, front axle",Brakes,2
+VP-10709,"Caliper fitting kit, front axle",Brakes,3
+VP-10722,"Brake dust shield, front left",Brakes,1
+VP-10735,"Brake dust shield, front left",Brakes,1
+VP-10748,"Brake dust shield, front left",Brakes,1
+VP-10761,"Brake dust shield, front left",Brakes,1
+VP-10774,"Brake dust shield, front left",Brakes,1
+VP-10787,"Brake dust shield, front right",Brakes,1
+VP-10800,"Brake dust shield, front right",Brakes,1
+VP-10813,"Brake dust shield, front right",Brakes,1
+VP-10826,"Brake dust shield, front right",Brakes,1
+VP-10839,"Brake dust shield, front right",Brakes,1
+VP-10852,"Brake disc, rear left",Brakes,1
+VP-10865,"Brake disc, rear left",Brakes,1
+VP-10878,"Brake disc, rear left",Brakes,1
+VP-10891,"Brake disc, rear left",Brakes,1
+VP-10904,"Brake disc, rear left",Brakes,1
+VP-10917,"Brake disc, rear right",Brakes,1
+VP-10930,"Brake disc, rear right",Brakes,1
+VP-10943,"Brake disc, rear right",Brakes,1
+VP-10956,"Brake disc, rear right",Brakes,1
+VP-10969,"Brake disc, rear right",Brakes,1
+VP-10982,"Brake pad set, rear axle",Brakes,1
+VP-10995,"Brake pad set, rear axle",Brakes,1
+VP-11008,"Brake pad set, rear axle",Brakes,1
+VP-11021,"Brake pad set, rear axle",Brakes,1
+VP-11034,"Brake pad set, rear axle",Brakes,1
+VP-11047,"Brake caliper, rear left",Brakes,1
+VP-11060,"Brake caliper, rear left",Brakes,1
+VP-11073,"Brake caliper, rear left",Brakes,1
+VP-11086,"Brake caliper, rear left",Brakes,1
+VP-11099,"Brake caliper, rear left",Brakes,1
+VP-11112,"Brake caliper, rear right",Brakes,1
+VP-11125,"Brake caliper, rear right",Brakes,1
+VP-11138,"Brake caliper, rear right",Brakes,1
+VP-11151,"Brake caliper, rear right",Brakes,1
+VP-11164,"Brake caliper, rear right",Brakes,1
+VP-11177,"Caliper carrier, rear left",Brakes,2
+VP-11190,"Caliper carrier, rear left",Brakes,3
+VP-11203,"Caliper carrier, rear right",Brakes,2
+VP-11216,"Caliper carrier, rear right",Brakes,3
+VP-11229,"Brake hose, rear left",Brakes,2
+VP-11242,"Brake hose, rear left",Brakes,3
+VP-11255,"Brake hose, rear right",Brakes,2
+VP-11268,"Brake hose, rear right",Brakes,3
+VP-11281,"Pad wear sensor, rear left",Brakes,3
+VP-11294,"Pad wear sensor, rear right",Brakes,3
+VP-11307,"Caliper fitting kit, rear axle",Brakes,2
+VP-11320,"Caliper fitting kit, rear axle",Brakes,3
+VP-11333,"Brake dust shield, rear left",Brakes,1
+VP-11346,"Brake dust shield, rear left",Brakes,1
+VP-11359,"Brake dust shield, rear left",Brakes,1
+VP-11372,"Brake dust shield, rear left",Brakes,1
+VP-11385,"Brake dust shield, rear left",Brakes,1
+VP-11398,"Brake dust shield, rear right",Brakes,1
+VP-11411,"Brake dust shield, rear right",Brakes,1
+VP-11424,"Brake dust shield, rear right",Brakes,1
+VP-11437,"Brake dust shield, rear right",Brakes,1
+VP-11450,"Brake dust shield, rear right",Brakes,1
+VP-11463,"Parking brake motor, rear left",Brakes,2
+VP-11476,"Parking brake motor, rear left",Brakes,3
+VP-11489,"Parking brake motor, rear right",Brakes,2
+VP-11502,"Parking brake motor, rear right",Brakes,3
+VP-11515,"Wheel speed sensor, front left",Brakes,2
+VP-11528,"Wheel speed sensor, front left",Brakes,3
+VP-11541,"Wheel speed sensor, front right",Brakes,2
+VP-11554,"Wheel speed sensor, front right",Brakes,3
+VP-11567,"Wheel speed sensor, rear left",Brakes,2
+VP-11580,"Wheel speed sensor, rear left",Brakes,3
+VP-11593,"Wheel speed sensor, rear right",Brakes,2
+VP-11606,"Wheel speed sensor, rear right",Brakes,3
+VP-11619,Electric brake booster,Brakes,1
+VP-11632,Electric brake booster,Brakes,1
+VP-11645,Electric brake booster,Brakes,1
+VP-11658,Electric brake booster,Brakes,1
+VP-11671,Electric brake booster,Brakes,1
+VP-11684,Stability control module,Brakes,2
+VP-11697,Stability control module,Brakes,3
+VP-11710,Brake fluid reservoir,Brakes,2
+VP-11723,Brake fluid reservoir,Brakes,3
+VP-11736,Bleed nipple kit,Brakes,5
+VP-11749,"Front strut, front left",Suspension and steering,1
+VP-11762,"Front strut, front left",Suspension and steering,1
+VP-11775,"Front strut, front left",Suspension and steering,1
+VP-11788,"Front strut, front left",Suspension and steering,1
+VP-11801,"Front strut, front left",Suspension and steering,1
+VP-11814,"Front strut, front right",Suspension and steering,1
+VP-11827,"Front strut, front right",Suspension and steering,1
+VP-11840,"Front strut, front right",Suspension and steering,1
+VP-11853,"Front strut, front right",Suspension and steering,1
+VP-11866,"Front strut, front right",Suspension and steering,1
+VP-11879,"Front air strut, front left",Suspension and steering,1
+VP-11892,"Front air strut, front left",Suspension and steering,1
+VP-11905,"Front air strut, front right",Suspension and steering,1
+VP-11918,"Front air strut, front right",Suspension and steering,1
+VP-11931,"Rear damper, rear left",Suspension and steering,1
+VP-11944,"Rear damper, rear left",Suspension and steering,1
+VP-11957,"Rear damper, rear left",Suspension and steering,1
+VP-11970,"Rear damper, rear left",Suspension and steering,1
+VP-11983,"Rear damper, rear right",Suspension and steering,1
+VP-11996,"Rear damper, rear right",Suspension and steering,1
+VP-12009,"Rear damper, rear right",Suspension and steering,1
+VP-12022,"Rear damper, rear right",Suspension and steering,1
+VP-12035,"Rear air spring, rear left",Suspension and steering,1
+VP-12048,"Rear air spring, rear right",Suspension and steering,1
+VP-12061,Air suspension compressor,Suspension and steering,1
+VP-12074,"Rear coil spring, rear left",Suspension and steering,1
+VP-12087,"Rear coil spring, rear left",Suspension and steering,1
+VP-12100,"Rear coil spring, rear left",Suspension and steering,1
+VP-12113,"Rear coil spring, rear left",Suspension and steering,1
+VP-12126,"Rear coil spring, rear right",Suspension and steering,1
+VP-12139,"Rear coil spring, rear right",Suspension and steering,1
+VP-12152,"Rear coil spring, rear right",Suspension and steering,1
+VP-12165,"Rear coil spring, rear right",Suspension and steering,1
+VP-12178,"Lower control arm, front left",Suspension and steering,2
+VP-12191,"Lower control arm, front left",Suspension and steering,3
+VP-12204,"Lower control arm, front right",Suspension and steering,2
+VP-12217,"Lower control arm, front right",Suspension and steering,3
+VP-12230,"Upper control arm, rear left",Suspension and steering,2
+VP-12243,"Upper control arm, rear left",Suspension and steering,3
+VP-12256,"Upper control arm, rear right",Suspension and steering,2
+VP-12269,"Upper control arm, rear right",Suspension and steering,3
+VP-12282,"Trailing arm, rear left",Suspension and steering,2
+VP-12295,"Trailing arm, rear left",Suspension and steering,3
+VP-12308,"Trailing arm, rear right",Suspension and steering,2
+VP-12321,"Trailing arm, rear right",Suspension and steering,3
+VP-12334,"Stabilizer link, front left",Suspension and steering,2
+VP-12347,"Stabilizer link, front left",Suspension and steering,3
+VP-12360,"Stabilizer link, front right",Suspension and steering,2
+VP-12373,"Stabilizer link, front right",Suspension and steering,3
+VP-12386,"Stabilizer link, rear left",Suspension and steering,2
+VP-12399,"Stabilizer link, rear left",Suspension and steering,3
+VP-12412,"Stabilizer link, rear right",Suspension and steering,2
+VP-12425,"Stabilizer link, rear right",Suspension and steering,3
+VP-12438,"Stabilizer bar, front axle",Suspension and steering,1
+VP-12451,"Stabilizer bar, front axle",Suspension and steering,1
+VP-12464,"Stabilizer bar, front axle",Suspension and steering,1
+VP-12477,"Stabilizer bar, front axle",Suspension and steering,1
+VP-12490,"Stabilizer bar, front axle",Suspension and steering,1
+VP-12503,"Stabilizer bar, rear axle",Suspension and steering,1
+VP-12516,"Stabilizer bar, rear axle",Suspension and steering,1
+VP-12529,"Stabilizer bar, rear axle",Suspension and steering,1
+VP-12542,"Stabilizer bar, rear axle",Suspension and steering,1
+VP-12555,"Stabilizer bar, rear axle",Suspension and steering,1
+VP-12568,Front subframe,Suspension and steering,2
+VP-12581,Front subframe,Suspension and steering,3
+VP-12594,"Tie rod end, left",Suspension and steering,2
+VP-12607,"Tie rod end, left",Suspension and steering,3
+VP-12620,"Tie rod end, right",Suspension and steering,2
+VP-12633,"Tie rod end, right",Suspension and steering,3
+VP-12646,"Inner tie rod, left",Suspension and steering,2
+VP-12659,"Inner tie rod, left",Suspension and steering,3
+VP-12672,"Inner tie rod, right",Suspension and steering,2
+VP-12685,"Inner tie rod, right",Suspension and steering,3
+VP-12698,Steering rack,Suspension and steering,1
+VP-12711,Steering rack,Suspension and steering,1
+VP-12724,Steering rack,Suspension and steering,1
+VP-12737,Steering rack,Suspension and steering,1
+VP-12750,Steering rack,Suspension and steering,1
+VP-12763,Steering column,Suspension and steering,1
+VP-12776,Steering column,Suspension and steering,1
+VP-12789,Steering column,Suspension and steering,1
+VP-12802,Steering column,Suspension and steering,1
+VP-12815,Steering column,Suspension and steering,1
+VP-12828,Rear wheel steering actuator,Suspension and steering,1
+VP-12841,"Wheel bearing and hub, front left",Suspension and steering,2
+VP-12854,"Wheel bearing and hub, front left",Suspension and steering,3
+VP-12867,"Wheel bearing and hub, front right",Suspension and steering,2
+VP-12880,"Wheel bearing and hub, front right",Suspension and steering,3
+VP-12893,"Wheel bearing and hub, rear left",Suspension and steering,2
+VP-12906,"Wheel bearing and hub, rear left",Suspension and steering,3
+VP-12919,"Wheel bearing and hub, rear right",Suspension and steering,2
+VP-12932,"Wheel bearing and hub, rear right",Suspension and steering,3
+VP-12945,"Drive shaft, front left",Suspension and steering,1
+VP-12958,"Drive shaft, front left",Suspension and steering,1
+VP-12971,"Drive shaft, front left",Suspension and steering,1
+VP-12984,"Drive shaft, front left",Suspension and steering,1
+VP-12997,"Drive shaft, front right",Suspension and steering,1
+VP-13010,"Drive shaft, front right",Suspension and steering,1
+VP-13023,"Drive shaft, front right",Suspension and steering,1
+VP-13036,"Drive shaft, front right",Suspension and steering,1
+VP-13049,"Drive shaft, rear left",Suspension and steering,1
+VP-13062,"Drive shaft, rear left",Suspension and steering,1
+VP-13075,"Drive shaft, rear left",Suspension and steering,1
+VP-13088,"Drive shaft, rear left",Suspension and steering,1
+VP-13101,"Drive shaft, rear left",Suspension and steering,1
+VP-13114,"Drive shaft, rear right",Suspension and steering,1
+VP-13127,"Drive shaft, rear right",Suspension and steering,1
+VP-13140,"Drive shaft, rear right",Suspension and steering,1
+VP-13153,"Drive shaft, rear right",Suspension and steering,1
+VP-13166,"Drive shaft, rear right",Suspension and steering,1
+VP-13179,Front bumper cover,"Body, glass and lighting",1
+VP-13192,Front bumper cover,"Body, glass and lighting",1
+VP-13205,Front bumper cover,"Body, glass and lighting",1
+VP-13218,Front bumper cover,"Body, glass and lighting",1
+VP-13231,Front bumper cover,"Body, glass and lighting",1
+VP-13244,Rear bumper cover,"Body, glass and lighting",1
+VP-13257,Rear bumper cover,"Body, glass and lighting",1
+VP-13270,Rear bumper cover,"Body, glass and lighting",1
+VP-13283,Rear bumper cover,"Body, glass and lighting",1
+VP-13296,Rear bumper cover,"Body, glass and lighting",1
+VP-13309,Bonnet,"Body, glass and lighting",1
+VP-13322,Bonnet,"Body, glass and lighting",1
+VP-13335,Bonnet,"Body, glass and lighting",1
+VP-13348,Bonnet,"Body, glass and lighting",1
+VP-13361,Bonnet,"Body, glass and lighting",1
+VP-13374,Tailgate,"Body, glass and lighting",1
+VP-13387,Tailgate,"Body, glass and lighting",1
+VP-13400,Tailgate,"Body, glass and lighting",1
+VP-13413,Tailgate,"Body, glass and lighting",1
+VP-13426,Tailgate,"Body, glass and lighting",1
+VP-13439,"Front wing, front left","Body, glass and lighting",1
+VP-13452,"Front wing, front left","Body, glass and lighting",1
+VP-13465,"Front wing, front left","Body, glass and lighting",1
+VP-13478,"Front wing, front left","Body, glass and lighting",1
+VP-13491,"Front wing, front left","Body, glass and lighting",1
+VP-13504,"Front wing, front right","Body, glass and lighting",1
+VP-13517,"Front wing, front right","Body, glass and lighting",1
+VP-13530,"Front wing, front right","Body, glass and lighting",1
+VP-13543,"Front wing, front right","Body, glass and lighting",1
+VP-13556,"Front wing, front right","Body, glass and lighting",1
+VP-13569,"Door shell, front left","Body, glass and lighting",1
+VP-13582,"Door shell, front left","Body, glass and lighting",1
+VP-13595,"Door shell, front left","Body, glass and lighting",1
+VP-13608,"Door shell, front left","Body, glass and lighting",1
+VP-13621,"Door shell, front left","Body, glass and lighting",1
+VP-13634,"Door shell, front right","Body, glass and lighting",1
+VP-13647,"Door shell, front right","Body, glass and lighting",1
+VP-13660,"Door shell, front right","Body, glass and lighting",1
+VP-13673,"Door shell, front right","Body, glass and lighting",1
+VP-13686,"Door shell, front right","Body, glass and lighting",1
+VP-13699,"Door shell, rear left","Body, glass and lighting",1
+VP-13712,"Door shell, rear left","Body, glass and lighting",1
+VP-13725,"Door shell, rear left","Body, glass and lighting",1
+VP-13738,"Door shell, rear left","Body, glass and lighting",1
+VP-13751,"Door shell, rear left","Body, glass and lighting",1
+VP-13764,"Door shell, rear right","Body, glass and lighting",1
+VP-13777,"Door shell, rear right","Body, glass and lighting",1
+VP-13790,"Door shell, rear right","Body, glass and lighting",1
+VP-13803,"Door shell, rear right","Body, glass and lighting",1
+VP-13816,"Door shell, rear right","Body, glass and lighting",1
+VP-13829,"Door handle, front left","Body, glass and lighting",2
+VP-13842,"Door handle, front left","Body, glass and lighting",3
+VP-13855,"Door handle, front right","Body, glass and lighting",2
+VP-13868,"Door handle, front right","Body, glass and lighting",3
+VP-13881,"Door handle, rear left","Body, glass and lighting",2
+VP-13894,"Door handle, rear left","Body, glass and lighting",3
+VP-13907,"Door handle, rear right","Body, glass and lighting",2
+VP-13920,"Door handle, rear right","Body, glass and lighting",3
+VP-13933,"Wheel arch liner, front left","Body, glass and lighting",1
+VP-13946,"Wheel arch liner, front left","Body, glass and lighting",1
+VP-13959,"Wheel arch liner, front left","Body, glass and lighting",1
+VP-13972,"Wheel arch liner, front left","Body, glass and lighting",1
+VP-13985,"Wheel arch liner, front left","Body, glass and lighting",1
+VP-13998,"Wheel arch liner, front right","Body, glass and lighting",1
+VP-14011,"Wheel arch liner, front right","Body, glass and lighting",1
+VP-14024,"Wheel arch liner, front right","Body, glass and lighting",1
+VP-14037,"Wheel arch liner, front right","Body, glass and lighting",1
+VP-14050,"Wheel arch liner, front right","Body, glass and lighting",1
+VP-14063,Windscreen,"Body, glass and lighting",1
+VP-14076,Windscreen,"Body, glass and lighting",1
+VP-14089,Windscreen,"Body, glass and lighting",1
+VP-14102,Windscreen,"Body, glass and lighting",1
+VP-14115,Windscreen,"Body, glass and lighting",1
+VP-14128,Rear window,"Body, glass and lighting",1
+VP-14141,Rear window,"Body, glass and lighting",1
+VP-14154,Rear window,"Body, glass and lighting",1
+VP-14167,Rear window,"Body, glass and lighting",1
+VP-14180,Rear window,"Body, glass and lighting",1
+VP-14193,"Door mirror, left","Body, glass and lighting",1
+VP-14206,"Door mirror, left","Body, glass and lighting",1
+VP-14219,"Door mirror, left","Body, glass and lighting",1
+VP-14232,"Door mirror, left","Body, glass and lighting",1
+VP-14245,"Door mirror, left","Body, glass and lighting",1
+VP-14258,"Door mirror, right","Body, glass and lighting",1
+VP-14271,"Door mirror, right","Body, glass and lighting",1
+VP-14284,"Door mirror, right","Body, glass and lighting",1
+VP-14297,"Door mirror, right","Body, glass and lighting",1
+VP-14310,"Door mirror, right","Body, glass and lighting",1
+VP-14323,"Mirror glass, left","Body, glass and lighting",2
+VP-14336,"Mirror glass, left","Body, glass and lighting",3
+VP-14349,"Mirror glass, right","Body, glass and lighting",2
+VP-14362,"Mirror glass, right","Body, glass and lighting",3
+VP-14375,"LED headlamp, left","Body, glass and lighting",1
+VP-14388,"LED headlamp, left","Body, glass and lighting",1
+VP-14401,"LED headlamp, left","Body, glass and lighting",1
+VP-14414,"LED headlamp, left","Body, glass and lighting",1
+VP-14427,"LED headlamp, left","Body, glass and lighting",1
+VP-14440,"LED headlamp, right","Body, glass and lighting",1
+VP-14453,"LED headlamp, right","Body, glass and lighting",1
+VP-14466,"LED headlamp, right","Body, glass and lighting",1
+VP-14479,"LED headlamp, right","Body, glass and lighting",1
+VP-14492,"LED headlamp, right","Body, glass and lighting",1
+VP-14505,"LED tail lamp, left","Body, glass and lighting",1
+VP-14518,"LED tail lamp, left","Body, glass and lighting",1
+VP-14531,"LED tail lamp, left","Body, glass and lighting",1
+VP-14544,"LED tail lamp, left","Body, glass and lighting",1
+VP-14557,"LED tail lamp, left","Body, glass and lighting",1
+VP-14570,"LED tail lamp, right","Body, glass and lighting",1
+VP-14583,"LED tail lamp, right","Body, glass and lighting",1
+VP-14596,"LED tail lamp, right","Body, glass and lighting",1
+VP-14609,"LED tail lamp, right","Body, glass and lighting",1
+VP-14622,"LED tail lamp, right","Body, glass and lighting",1
+VP-14635,High level brake lamp,"Body, glass and lighting",2
+VP-14648,High level brake lamp,"Body, glass and lighting",3
+VP-14661,Number plate lamp,"Body, glass and lighting",5
+VP-14674,CCS2 charge port,Electrical and charging,2
+VP-14687,CCS2 charge port,Electrical and charging,3
+VP-14700,Charge port door,Electrical and charging,1
+VP-14713,Charge port door,Electrical and charging,1
+VP-14726,Charge port door,Electrical and charging,1
+VP-14739,Charge port door,Electrical and charging,1
+VP-14752,Charge port door,Electrical and charging,1
+VP-14765,Onboard charger,Electrical and charging,2
+VP-14778,Onboard charger,Electrical and charging,3
+VP-14791,Mode 3 charging cable,Electrical and charging,5
+VP-14804,Mode 2 portable charger,Electrical and charging,5
+VP-14817,Traction inverter,Electrical and charging,2
+VP-14830,Traction inverter,Electrical and charging,3
+VP-14843,DC to DC converter,Electrical and charging,2
+VP-14856,DC to DC converter,Electrical and charging,3
+VP-14869,Heat pump unit,Electrical and charging,2
+VP-14882,Heat pump unit,Electrical and charging,3
+VP-14895,Battery coolant pump,Electrical and charging,2
+VP-14908,Battery coolant pump,Electrical and charging,3
+VP-14921,High voltage service disconnect,Electrical and charging,2
+VP-14934,High voltage service disconnect,Electrical and charging,3
+VP-14947,12 V battery,Electrical and charging,1
+VP-14960,12 V battery,Electrical and charging,1
+VP-14973,12 V battery,Electrical and charging,1
+VP-14986,12 V battery,Electrical and charging,1
+VP-14999,12 V battery,Electrical and charging,1
+VP-15012,Forward camera module,Electrical and charging,2
+VP-15025,Forward camera module,Electrical and charging,3
+VP-15038,"Parking sensor, front left",Electrical and charging,2
+VP-15051,"Parking sensor, front left",Electrical and charging,3
+VP-15064,"Parking sensor, front right",Electrical and charging,2
+VP-15077,"Parking sensor, front right",Electrical and charging,3
+VP-15090,"Parking sensor, rear left",Electrical and charging,2
+VP-15103,"Parking sensor, rear left",Electrical and charging,3
+VP-15116,"Parking sensor, rear right",Electrical and charging,2
+VP-15129,"Parking sensor, rear right",Electrical and charging,3
+VP-15142,Front radar,Electrical and charging,3
+VP-15155,Key card,Electrical and charging,5
+VP-15168,Brake fluid DOT 4 LV,Service items,5
+VP-15181,Battery coolant,Service items,5
+VP-15194,Washer fluid concentrate,Service items,5
+VP-15207,Cabin air filter,Service items,2
+VP-15220,Cabin air filter,Service items,3
+VP-15233,Reduction gear oil,Service items,5
+VP-15246,"Wiper blade set, front",Service items,1
+VP-15259,"Wiper blade set, front",Service items,1
+VP-15272,"Wiper blade set, front",Service items,1
+VP-15285,"Wiper blade set, front",Service items,1
+VP-15298,"Wiper blade set, front",Service items,1
+VP-15311,"Wiper blade, rear",Service items,1
+VP-15324,"Wiper blade, rear",Service items,1
+VP-15337,"Wiper blade, rear",Service items,1
+VP-15350,"Wiper blade, rear",Service items,1
+VP-15363,"Wiper blade, rear",Service items,1
+VP-15376,Wheel bolt set,Service items,2
+VP-15389,Wheel bolt set,Service items,3
+VP-15402,Locking wheel bolt set,Service items,2
+VP-15415,Locking wheel bolt set,Service items,3
+VP-15428,Tyre pressure sensor set,Service items,2
+VP-15441,Tyre pressure sensor set,Service items,3
+VP-15454,Tyre repair kit,Service items,5
+VP-15467,All weather floor mats,Service items,1
+VP-15480,All weather floor mats,Service items,1
+VP-15493,All weather floor mats,Service items,1
+VP-15506,All weather floor mats,Service items,1
+VP-15519,All weather floor mats,Service items,1
+VP-15532,Electric tow bar,Service items,1
+VP-15545,Electric tow bar,Service items,1
+VP-15558,Electric tow bar,Service items,1
+VP-15571,Tow bar harness,Service items,3
+VP-15584,Summer tyre,Wheels and tyres,1
+VP-15597,Summer tyre,Wheels and tyres,1
+VP-15610,Summer tyre,Wheels and tyres,1
+VP-15623,Summer tyre,Wheels and tyres,1
+VP-15636,Summer tyre,Wheels and tyres,1
+VP-15649,Summer tyre,Wheels and tyres,1
+VP-15662,Summer tyre,Wheels and tyres,1
+VP-15675,Summer tyre,Wheels and tyres,1
+VP-15688,Summer tyre,Wheels and tyres,1
+VP-15701,"Winter tyre, studless",Wheels and tyres,1
+VP-15714,"Winter tyre, studless",Wheels and tyres,1
+VP-15727,"Winter tyre, studless",Wheels and tyres,1
+VP-15740,"Winter tyre, studless",Wheels and tyres,1
+VP-15753,"Winter tyre, studless",Wheels and tyres,1
+VP-15766,"Winter tyre, studless",Wheels and tyres,1
+VP-15779,"Winter tyre, studless",Wheels and tyres,1
+VP-15792,"Winter tyre, studless",Wheels and tyres,1
+VP-15805,"Winter tyre, studless",Wheels and tyres,1
+VP-15818,"Winter tyre, studded",Wheels and tyres,1
+VP-15831,"Winter tyre, studded",Wheels and tyres,1
+VP-15844,"Winter tyre, studded",Wheels and tyres,1
+VP-15857,"Winter tyre, studded",Wheels and tyres,1
+VP-15870,"Winter tyre, studded",Wheels and tyres,1
+VP-15883,"Winter tyre, studded",Wheels and tyres,1
+VP-15896,"Winter tyre, studded",Wheels and tyres,1
+VP-15909,"Winter tyre, studded",Wheels and tyres,1
+VP-15922,"Winter tyre, studded",Wheels and tyres,1
+VP-15935,"Front indicator, left","Body, glass and lighting",1
+VP-15948,"Front indicator, left","Body, glass and lighting",1
+VP-15961,"Front indicator, left","Body, glass and lighting",1
+VP-15974,"Front indicator, left","Body, glass and lighting",1
+VP-15987,"Front indicator, left","Body, glass and lighting",1
+VP-16000,"Front indicator, right","Body, glass and lighting",1
+VP-16013,"Front indicator, right","Body, glass and lighting",1
+VP-16026,"Front indicator, right","Body, glass and lighting",1
+VP-16039,"Front indicator, right","Body, glass and lighting",1
+VP-16052,"Front indicator, right","Body, glass and lighting",1
+VP-16065,"Side repeater, left","Body, glass and lighting",2
+VP-16078,"Side repeater, left","Body, glass and lighting",3
+VP-16091,"Side repeater, right","Body, glass and lighting",2
+VP-16104,"Side repeater, right","Body, glass and lighting",3
+VP-16117,Reversing lamp,"Body, glass and lighting",1
+VP-16130,Reversing lamp,"Body, glass and lighting",1
+VP-16143,Reversing lamp,"Body, glass and lighting",1
+VP-16156,Reversing lamp,"Body, glass and lighting",1
+VP-16169,Reversing lamp,"Body, glass and lighting",1
+VP-16182,Rear fog lamp,"Body, glass and lighting",1
+VP-16195,Rear fog lamp,"Body, glass and lighting",1
+VP-16208,Rear fog lamp,"Body, glass and lighting",1
+VP-16221,Rear fog lamp,"Body, glass and lighting",1
+VP-16234,Rear fog lamp,"Body, glass and lighting",1
+VP-16247,"Door window, front left","Body, glass and lighting",1
+VP-16260,"Door window, front left","Body, glass and lighting",1
+VP-16273,"Door window, front left","Body, glass and lighting",1
+VP-16286,"Door window, front left","Body, glass and lighting",1
+VP-16299,"Door window, front left","Body, glass and lighting",1
+VP-16312,"Door window, front right","Body, glass and lighting",1
+VP-16325,"Door window, front right","Body, glass and lighting",1
+VP-16338,"Door window, front right","Body, glass and lighting",1
+VP-16351,"Door window, front right","Body, glass and lighting",1
+VP-16364,"Door window, front right","Body, glass and lighting",1
+VP-16377,"Door window, rear left","Body, glass and lighting",1
+VP-16390,"Door window, rear left","Body, glass and lighting",1
+VP-16403,"Door window, rear left","Body, glass and lighting",1
+VP-16416,"Door window, rear left","Body, glass and lighting",1
+VP-16429,"Door window, rear left","Body, glass and lighting",1
+VP-16442,"Door window, rear right","Body, glass and lighting",1
+VP-16455,"Door window, rear right","Body, glass and lighting",1
+VP-16468,"Door window, rear right","Body, glass and lighting",1
+VP-16481,"Door window, rear right","Body, glass and lighting",1
+VP-16494,"Door window, rear right","Body, glass and lighting",1
+VP-16507,"Rear quarter glass, left","Body, glass and lighting",1
+VP-16520,"Rear quarter glass, left","Body, glass and lighting",1
+VP-16533,"Rear quarter glass, left","Body, glass and lighting",1
+VP-16546,"Rear quarter glass, right","Body, glass and lighting",1
+VP-16559,"Rear quarter glass, right","Body, glass and lighting",1
+VP-16572,"Rear quarter glass, right","Body, glass and lighting",1
+VP-16585,Panoramic roof glass,"Body, glass and lighting",1
+VP-16598,Panoramic roof glass,"Body, glass and lighting",1
+VP-16611,Panoramic roof glass,"Body, glass and lighting",1
+VP-16624,"Door mirror cap, left","Body, glass and lighting",1
+VP-16637,"Door mirror cap, left","Body, glass and lighting",1
+VP-16650,"Door mirror cap, left","Body, glass and lighting",1
+VP-16663,"Door mirror cap, left","Body, glass and lighting",1
+VP-16676,"Door mirror cap, left","Body, glass and lighting",1
+VP-16689,"Door mirror cap, right","Body, glass and lighting",1
+VP-16702,"Door mirror cap, right","Body, glass and lighting",1
+VP-16715,"Door mirror cap, right","Body, glass and lighting",1
+VP-16728,"Door mirror cap, right","Body, glass and lighting",1
+VP-16741,"Door mirror cap, right","Body, glass and lighting",1
+VP-16754,Front wiper motor,"Body, glass and lighting",2
+VP-16767,Front wiper motor,"Body, glass and lighting",3
+VP-16780,Rear wiper motor,"Body, glass and lighting",2
+VP-16793,Rear wiper motor,"Body, glass and lighting",3
+VP-16806,Washer pump,"Body, glass and lighting",2
+VP-16819,Washer pump,"Body, glass and lighting",3
+VP-16832,"Washer nozzle, left","Body, glass and lighting",2
+VP-16845,"Washer nozzle, left","Body, glass and lighting",3
+VP-16858,"Washer nozzle, right","Body, glass and lighting",2
+VP-16871,"Washer nozzle, right","Body, glass and lighting",3
+VP-16884,"Window regulator, front left","Body, glass and lighting",1
+VP-16897,"Window regulator, front left","Body, glass and lighting",1
+VP-16910,"Window regulator, front left","Body, glass and lighting",1
+VP-16923,"Window regulator, front left","Body, glass and lighting",1
+VP-16936,"Window regulator, front left","Body, glass and lighting",1
+VP-16949,"Window regulator, front right","Body, glass and lighting",1
+VP-16962,"Window regulator, front right","Body, glass and lighting",1
+VP-16975,"Window regulator, front right","Body, glass and lighting",1
+VP-16988,"Window regulator, front right","Body, glass and lighting",1
+VP-17001,"Window regulator, front right","Body, glass and lighting",1
+VP-17014,"Window regulator, rear left","Body, glass and lighting",1
+VP-17027,"Window regulator, rear left","Body, glass and lighting",1
+VP-17040,"Window regulator, rear left","Body, glass and lighting",1
+VP-17053,"Window regulator, rear left","Body, glass and lighting",1
+VP-17066,"Window regulator, rear left","Body, glass and lighting",1
+VP-17079,"Window regulator, rear right","Body, glass and lighting",1
+VP-17092,"Window regulator, rear right","Body, glass and lighting",1
+VP-17105,"Window regulator, rear right","Body, glass and lighting",1
+VP-17118,"Window regulator, rear right","Body, glass and lighting",1
+VP-17131,"Window regulator, rear right","Body, glass and lighting",1
+VP-17144,"Door lock actuator, front left","Body, glass and lighting",2
+VP-17157,"Door lock actuator, front left","Body, glass and lighting",3
+VP-17170,"Door lock actuator, front right","Body, glass and lighting",2
+VP-17183,"Door lock actuator, front right","Body, glass and lighting",3
+VP-17196,"Door lock actuator, rear left","Body, glass and lighting",2
+VP-17209,"Door lock actuator, rear left","Body, glass and lighting",3
+VP-17222,"Door lock actuator, rear right","Body, glass and lighting",2
+VP-17235,"Door lock actuator, rear right","Body, glass and lighting",3
+VP-17248,"Door seal, front left","Body, glass and lighting",2
+VP-17261,"Door seal, front left","Body, glass and lighting",3
+VP-17274,"Door seal, front right","Body, glass and lighting",2
+VP-17287,"Door seal, front right","Body, glass and lighting",3
+VP-17300,"Door seal, rear left","Body, glass and lighting",2
+VP-17313,"Door seal, rear left","Body, glass and lighting",3
+VP-17326,"Door seal, rear right","Body, glass and lighting",2
+VP-17339,"Door seal, rear right","Body, glass and lighting",3
+VP-17352,"Wheel arch liner, rear left","Body, glass and lighting",1
+VP-17365,"Wheel arch liner, rear left","Body, glass and lighting",1
+VP-17378,"Wheel arch liner, rear left","Body, glass and lighting",1
+VP-17391,"Wheel arch liner, rear left","Body, glass and lighting",1
+VP-17404,"Wheel arch liner, rear left","Body, glass and lighting",1
+VP-17417,"Wheel arch liner, rear right","Body, glass and lighting",1
+VP-17430,"Wheel arch liner, rear right","Body, glass and lighting",1
+VP-17443,"Wheel arch liner, rear right","Body, glass and lighting",1
+VP-17456,"Wheel arch liner, rear right","Body, glass and lighting",1
+VP-17469,"Wheel arch liner, rear right","Body, glass and lighting",1
+VP-17482,"Mud flap set, front","Body, glass and lighting",1
+VP-17495,"Mud flap set, front","Body, glass and lighting",1
+VP-17508,"Mud flap set, front","Body, glass and lighting",1
+VP-17521,"Mud flap set, front","Body, glass and lighting",1
+VP-17534,"Mud flap set, front","Body, glass and lighting",1
+VP-17547,"Mud flap set, rear","Body, glass and lighting",1
+VP-17560,"Mud flap set, rear","Body, glass and lighting",1
+VP-17573,"Mud flap set, rear","Body, glass and lighting",1
+VP-17586,"Mud flap set, rear","Body, glass and lighting",1
+VP-17599,"Mud flap set, rear","Body, glass and lighting",1
+VP-17612,"Side skirt, left","Body, glass and lighting",1
+VP-17625,"Side skirt, left","Body, glass and lighting",1
+VP-17638,"Side skirt, left","Body, glass and lighting",1
+VP-17651,"Side skirt, left","Body, glass and lighting",1
+VP-17664,"Side skirt, left","Body, glass and lighting",1
+VP-17677,"Side skirt, right","Body, glass and lighting",1
+VP-17690,"Side skirt, right","Body, glass and lighting",1
+VP-17703,"Side skirt, right","Body, glass and lighting",1
+VP-17716,"Side skirt, right","Body, glass and lighting",1
+VP-17729,"Side skirt, right","Body, glass and lighting",1
+VP-17742,"Roof rail, left","Body, glass and lighting",1
+VP-17755,"Roof rail, left","Body, glass and lighting",1
+VP-17768,"Roof rail, left","Body, glass and lighting",1
+VP-17781,"Roof rail, left","Body, glass and lighting",1
+VP-17794,"Roof rail, left","Body, glass and lighting",1
+VP-17807,"Roof rail, right","Body, glass and lighting",1
+VP-17820,"Roof rail, right","Body, glass and lighting",1
+VP-17833,"Roof rail, right","Body, glass and lighting",1
+VP-17846,"Roof rail, right","Body, glass and lighting",1
+VP-17859,"Roof rail, right","Body, glass and lighting",1
+VP-17872,"Tailgate strut, left","Body, glass and lighting",1
+VP-17885,"Tailgate strut, left","Body, glass and lighting",1
+VP-17898,"Tailgate strut, left","Body, glass and lighting",1
+VP-17911,"Tailgate strut, left","Body, glass and lighting",1
+VP-17924,"Tailgate strut, left","Body, glass and lighting",1
+VP-17937,"Tailgate strut, right","Body, glass and lighting",1
+VP-17950,"Tailgate strut, right","Body, glass and lighting",1
+VP-17963,"Tailgate strut, right","Body, glass and lighting",1
+VP-17976,"Tailgate strut, right","Body, glass and lighting",1
+VP-17989,"Tailgate strut, right","Body, glass and lighting",1
+VP-18002,Horn,"Body, glass and lighting",2
+VP-18015,Horn,"Body, glass and lighting",3
+VP-18028,Drive selector,Interior,1
+VP-18041,Drive selector,Interior,1
+VP-18054,Drive selector,Interior,1
+VP-18067,Drive selector,Interior,1
+VP-18080,Drive selector,Interior,1
+VP-18093,Indicator stalk,Interior,2
+VP-18106,Indicator stalk,Interior,3
+VP-18119,Wiper stalk,Interior,2
+VP-18132,Wiper stalk,Interior,3
+VP-18145,"Window switch pack, driver",Interior,1
+VP-18158,"Window switch pack, driver",Interior,1
+VP-18171,"Window switch pack, driver",Interior,1
+VP-18184,"Window switch pack, driver",Interior,1
+VP-18197,"Window switch pack, driver",Interior,1
+VP-18210,"Window switch, front right",Interior,2
+VP-18223,"Window switch, front right",Interior,3
+VP-18236,"Window switch, rear left",Interior,2
+VP-18249,"Window switch, rear left",Interior,3
+VP-18262,"Window switch, rear right",Interior,2
+VP-18275,"Window switch, rear right",Interior,3
+VP-18288,Hazard warning switch,Interior,2
+VP-18301,Hazard warning switch,Interior,3
+VP-18314,"Steering wheel buttons, left",Interior,2
+VP-18327,"Steering wheel buttons, left",Interior,3
+VP-18340,"Steering wheel buttons, right",Interior,2
+VP-18353,"Steering wheel buttons, right",Interior,3
+VP-18366,"Seat adjustment switch, left",Interior,1
+VP-18379,"Seat adjustment switch, left",Interior,1
+VP-18392,"Seat adjustment switch, left",Interior,1
+VP-18405,"Seat adjustment switch, left",Interior,1
+VP-18418,"Seat adjustment switch, left",Interior,1
+VP-18431,"Seat adjustment switch, right",Interior,1
+VP-18444,"Seat adjustment switch, right",Interior,1
+VP-18457,"Seat adjustment switch, right",Interior,1
+VP-18470,"Seat adjustment switch, right",Interior,1
+VP-18483,"Seat adjustment switch, right",Interior,1
+VP-18496,"Front seat belt, left",Interior,2
+VP-18509,"Front seat belt, left",Interior,3
+VP-18522,"Front seat belt, right",Interior,2
+VP-18535,"Front seat belt, right",Interior,3
+VP-18548,"Rear seat belt, left",Interior,2
+VP-18561,"Rear seat belt, left",Interior,3
+VP-18574,"Rear seat belt, centre",Interior,2
+VP-18587,"Rear seat belt, centre",Interior,3
+VP-18600,"Rear seat belt, right",Interior,2
+VP-18613,"Rear seat belt, right",Interior,3
+VP-18626,"Front headrest, left",Interior,1
+VP-18639,"Front headrest, left",Interior,1
+VP-18652,"Front headrest, left",Interior,1
+VP-18665,"Front headrest, left",Interior,1
+VP-18678,"Front headrest, left",Interior,1
+VP-18691,"Front headrest, right",Interior,1
+VP-18704,"Front headrest, right",Interior,1
+VP-18717,"Front headrest, right",Interior,1
+VP-18730,"Front headrest, right",Interior,1
+VP-18743,"Front headrest, right",Interior,1
+VP-18756,Rear headrest set,Interior,1
+VP-18769,Rear headrest set,Interior,1
+VP-18782,Rear headrest set,Interior,1
+VP-18795,Rear headrest set,Interior,1
+VP-18808,Rear headrest set,Interior,1
+VP-18821,"Door trim panel, front left",Interior,1
+VP-18834,"Door trim panel, front left",Interior,1
+VP-18847,"Door trim panel, front left",Interior,1
+VP-18860,"Door trim panel, front left",Interior,1
+VP-18873,"Door trim panel, front left",Interior,1
+VP-18886,"Door trim panel, front right",Interior,1
+VP-18899,"Door trim panel, front right",Interior,1
+VP-18912,"Door trim panel, front right",Interior,1
+VP-18925,"Door trim panel, front right",Interior,1
+VP-18938,"Door trim panel, front right",Interior,1
+VP-18951,"Door trim panel, rear left",Interior,1
+VP-18964,"Door trim panel, rear left",Interior,1
+VP-18977,"Door trim panel, rear left",Interior,1
+VP-18990,"Door trim panel, rear left",Interior,1
+VP-19003,"Door trim panel, rear left",Interior,1
+VP-19016,"Door trim panel, rear right",Interior,1
+VP-19029,"Door trim panel, rear right",Interior,1
+VP-19042,"Door trim panel, rear right",Interior,1
+VP-19055,"Door trim panel, rear right",Interior,1
+VP-19068,"Door trim panel, rear right",Interior,1
+VP-19081,"Sun visor, left",Interior,1
+VP-19094,"Sun visor, left",Interior,1
+VP-19107,"Sun visor, left",Interior,1
+VP-19120,"Sun visor, left",Interior,1
+VP-19133,"Sun visor, left",Interior,1
+VP-19146,"Sun visor, right",Interior,1
+VP-19159,"Sun visor, right",Interior,1
+VP-19172,"Sun visor, right",Interior,1
+VP-19185,"Sun visor, right",Interior,1
+VP-19198,"Sun visor, right",Interior,1
+VP-19211,Interior mirror,Interior,2
+VP-19224,Interior mirror,Interior,3
+VP-19237,Interior lamp,Interior,2
+VP-19250,Interior lamp,Interior,3
+VP-19263,Glovebox lid,Interior,1
+VP-19276,Glovebox lid,Interior,1
+VP-19289,Glovebox lid,Interior,1
+VP-19302,Glovebox lid,Interior,1
+VP-19315,Glovebox lid,Interior,1
+VP-19328,Centre armrest,Interior,1
+VP-19341,Centre armrest,Interior,1
+VP-19354,Centre armrest,Interior,1
+VP-19367,Centre armrest,Interior,1
+VP-19380,Centre armrest,Interior,1
+VP-19393,Load cover,Interior,1
+VP-19406,Load cover,Interior,1
+VP-19419,Load cover,Interior,1
+VP-19432,Load cover,Interior,1
+VP-19445,Load cover,Interior,1
+VP-19458,Cargo net,Interior,1
+VP-19471,Cargo net,Interior,1
+VP-19484,Cargo net,Interior,1
+VP-19497,Cargo net,Interior,1
+VP-19510,Cargo net,Interior,1
+VP-19523,USB-C socket,Interior,2
+VP-19536,USB-C socket,Interior,3
+VP-19549,12 V socket,Interior,2
+VP-19562,12 V socket,Interior,3
+VP-19575,Climate control panel,Interior,1
+VP-19588,Climate control panel,Interior,1
+VP-19601,Climate control panel,Interior,1
+VP-19614,Climate control panel,Interior,1
+VP-19627,Climate control panel,Interior,1
+VP-19640,Central touchscreen,Interior,1
+VP-19653,Central touchscreen,Interior,1
+VP-19666,Central touchscreen,Interior,1
+VP-19679,Central touchscreen,Interior,1
+VP-19692,Central touchscreen,Interior,1
+VP-19705,Driver display,Interior,1
+VP-19718,Driver display,Interior,1
+VP-19731,Driver display,Interior,1
+VP-19744,Driver display,Interior,1
+VP-19757,Driver display,Interior,1
+VP-19770,"Door speaker, front left",Interior,2
+VP-19783,"Door speaker, front left",Interior,3
+VP-19796,"Door speaker, front right",Interior,2
+VP-19809,"Door speaker, front right",Interior,3
+VP-19822,"Door speaker, rear left",Interior,2
+VP-19835,"Door speaker, rear left",Interior,3
+VP-19848,"Door speaker, rear right",Interior,2
+VP-19861,"Door speaker, rear right",Interior,3
