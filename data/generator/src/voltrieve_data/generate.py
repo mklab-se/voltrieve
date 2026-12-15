@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from voltrieve_data.fabric_tables import write_fabric_tables
 from voltrieve_data.load import load_catalog
 from voltrieve_data.parts_catalog import write_parts_documents, write_parts_index
 from voltrieve_data.parts_stock import write_parts_stock
@@ -62,6 +63,7 @@ def generate_all(
     docs.append(GeneratedDoc(write_service_guide(catalog, out_dir), None, "service"))
     docs += [GeneratedDoc(p, None, "parts", "parts") for p in write_parts_documents(catalog, out_dir)]
     write_parts_index(catalog, out_dir)
+    write_fabric_tables(catalog, out_dir)
     if parts_stock_path is not None:
         write_parts_stock(catalog, parts_stock_path)
 
