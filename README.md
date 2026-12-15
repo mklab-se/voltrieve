@@ -28,6 +28,7 @@ Most agent samples stop at "it answers". This one answers the questions you meet
 | **Can a client send a photo, and where does it go?** | Straight into the model call, as an unstored turn. The conversation keeps the text only. No chat text goes to telemetry since Foundry's tracing was [disconnected](docs/decisions.md#closed-foundrys-tracing-is-disconnected). A new kind of attachment is one handler. | [Photos and attachments](docs/attachments.md) |
 | **How does the agent decide to use RAG?** | No classifier exists. The model decides in its first call, from words you control. | [The journey of a prompt](docs/prompt-journey.md) |
 | **Can it use several knowledge bases without calling them in vain?** | Yes: all three reached the right bases in every run. Two of them run the searches at the same time. | [Two knowledge bases](docs/why-foundry.md#6-two-knowledge-bases-who-chooses-and-who-runs-them-together) |
+| **Can an agent answer from our numbers, not only our documents?** | A lab shows the way on Microsoft Fabric: eight tables, a semantic model, a Fabric data agent and a Copilot Studio agent in Teams. It is done by hand and not run live yet. | [The Fabric lab](docs/fabric-lab.md) |
 | **Which model should I use?** | Newer isn't always better. `gpt-6.1-terra` runs all three backends, with 1 of 48 turns over 10 s to first token on the own loop. `gpt-6-luna` costs about a third of `gpt-5.4-mini`. Search plans its queries with `gpt-5.4-mini`, and `gpt-6-luna` is opt-in (`PLANNING_MODEL_NAME`): the same answers and cheaper planning, but about half a second slower per search. | [Choosing a model](docs/model-comparison.md) |
 | **I need curated answers without slowing everything down.** | Pick the answer in the model call you already make, then skip the second one. Curated questions took under 2 s on two of the three, and other questions showed no measurable delay. | [Curated answers](docs/prompt-journey.md#curated-answers) |
 
@@ -166,7 +167,7 @@ Tear down with `azd down --purge`. App registrations and the tester are not remo
 | `services/dealer/` | The dealer web service, with its order store and the page for representatives (`site/`) |
 | `services/insights/` | The job that counts what people ask about |
 | `search/` | Definitions and tooling for the Search objects |
-| `data/` | The source data file, document generator and generated documents |
+| `data/` | The source data file, document generator, generated documents and the tables of the Fabric lab (`generated/fabric/`) |
 | `infra/` | Bicep modules and the Entra setup script |
 | `hooks/` | azd hooks |
 | `scripts/` | Agent and web deployment, runbook, denied demo, line count |
@@ -229,7 +230,7 @@ Not verified, for the dealer system and the orders:
 - The signing in Safari or Firefox (it was looked at in Chromium only) and after a real switch of tabs, and the masking of street addresses on real ones.
 - A token of Runa's own identity on the staff routes, other than in tests.
 
-Offline tests pass: `agent_core` 317, `api` 854, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 555, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 122, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 107, plus the 123 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
+Offline tests pass: `agent_core` 317, `api` 854, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 555, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 122, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 107, plus the 133 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
 
 Not verified:
 
@@ -250,6 +251,7 @@ Not verified:
 - A real sign-in as the tester.
 - The flow map in a signed-in browser against the deployed API, and the dealer log there with its second token. Run live from scripts: the steps of all three backends on the feed, the dealer's CORS, the consent, 30 requests at once, and the routing suite before and after (`docs/evidence/flow-map.txt`).
 - Publishing to Teams and Microsoft 365.
+- [The Fabric lab](docs/fabric-lab.md): nothing in it has been run live. Its tables and answer key are held by offline tests.
 - Latency and cold-start figures.
 
 ## More
@@ -259,6 +261,7 @@ Not verified:
 - [The clients](docs/clients.md)
 - [Photos and attachments](docs/attachments.md)
 - [Why Foundry: the comparison](docs/why-foundry.md)
+- [The Fabric lab: numbers for an agent](docs/fabric-lab.md)
 - [Demo runbook](docs/runbook.md)
 - [Deployment](docs/deploy.md)
 - [Decisions and live findings](docs/decisions.md)
