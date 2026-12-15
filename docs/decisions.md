@@ -501,6 +501,26 @@ The flow map needs the hops of each request, in order and live. Three ways were 
 
 The dealer's own door does not pass the API, so the page reads the dealer page's live log too. That takes CORS on the dealer service for the dashboard's address only, reading only, and a delegated permission to the dealer's `manage_as_user` with admin consent. The person still needs `Dealer.Manage`. The other way, the dealer service sending its door calls to the API, would add a call between the services for a demo page.
 
+## The Fabric lab
+
+Decided on 2026-12-15. The owner asked for the lab and its tables in the repository, and the choices below were made by the builder. The guide is [The Fabric lab](fabric-lab.md).
+
+### A lab by hand, outside `azd up`
+
+Rule 3 says that the whole solution deploys with one `azd up`. The Fabric lab is done by hand in the portals, on purpose. Nothing in it has been run live yet, a Fabric capacity does not scale to zero, and it is not known whether the workspace, the lakehouse, the semantic model and the data agent can be created as code. Adding an F2 to every deployment before that is known would more than triple the idle cost for a part that may not work as described. The lab comes first, and what it finds decides the rest.
+
+### Made-up sales in the data generator
+
+Voltrieve has no sales history: the stock is a snapshot and the orders are few. A semantic model with nothing over time shows little. So the data generator makes up two years of car sales from a fixed seed, at the catalog's own prices. The other way, real orders from the dealer's table, would put what people ordered in a file, and there are too few of them. The parts stock already comes from a stable hash. The sales use `random.Random` with a seed, since they need weights, and a test holds the files in the repository to what the generator writes.
+
+### The semantic model is the source, not the lakehouse
+
+A Fabric data agent can ask a lakehouse with SQL or a semantic model with DAX. The lab uses the semantic model, because that is where a company's definitions live: "cars sold" and "revenue" are measures, written once, and a report and an agent get the same number. With SQL on the lakehouse the agent would work out each definition again in every answer.
+
+### The tables stay out of the manifest
+
+The files are in `data/generated/fabric/`, beside the other generated data, but not in `manifest.json`. The search upload reads the manifest, so the tables never reach blob storage or an index, and Runa never sees them.
+
 ## Not recorded or not verified
 
 - Interactive website sign-in, and a real browser sign-in with `voltrieve login` (tested against a fake MSAL application).
@@ -517,3 +537,4 @@ The dealer's own door does not pass the API, so the page reads the dealer page's
 - A browser sign-in to the car and the new website, and an unstored turn inside the hosted agent, until the evidence runs say otherwise.
 - Indexer duration, final item counts, how long role propagation retries waited, and smoke test scores. The first deployment did not keep these.
 - The dealer system and the orders: the sign-in to the page, other browsers than Chromium, a token of Runa on the staff routes (tests only), the `name` claim in a token of the website or the CLI. The full routing suite after the new instructions reached the right sources in 139 of 141 turns (`docs/evidence/routing.txt`).
+- The Fabric lab: nothing in it has been run live. The steps are from Microsoft's documentation as read on 2026-12-15, and the answer key is counted from the files ([The Fabric lab](fabric-lab.md#not-verified)).
