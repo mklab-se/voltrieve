@@ -99,6 +99,10 @@ Coming back to the map, and broken streams, 2026-12-18 (the page in a browser ag
   Not run in a browser: the dealer log's "after" (tests only), and a browser tab that was really hidden.
   The deployed API's /admin/live, read with curl for 9 minutes: still open when curl stopped, 2601 bytes. So Azure does
   not end the API's stream by itself within that time. The breaks come from the network, a sleeping laptop or a restart.
+  Deployed the same day: azd deploy dealer, and the dashboard through scripts/deploy-web.sh. The deployed bundle has the
+  new banner text and asks /staff/events with "after". The deployed dealer service: /staff/events?after=0 answers 200 and
+  opens (no entries, the log is empty after the restart), after=x answers 422, and no token answers 401.
+  Not verified: a missed dealer entry sent again by the deployed service, and the map in a signed-in browser there.
 
 Not verified
   The Flow map in a signed-in browser against the deployed API, the dealer log there with the second token,
