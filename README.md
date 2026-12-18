@@ -232,7 +232,7 @@ Not verified, for the dealer system and the orders:
 
 The customer door's `car_models` gives each car with a picture and its brochure. On 2026-12-18 ChatGPT showed the pictures and the brochure links for a question about long road trips, tried by hand (`docs/evidence/car-list-hosts.txt`). The pictures are linked from the public repository: from the website's address ChatGPT asked before it loaded them. Not verified: Claude and Microsoft 365 Copilot.
 
-Offline tests pass: `agent_core` 317, `api` 860, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 560, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 130, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 107, plus the 133 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
+Offline tests pass: `agent_core` 317, `api` 860, `doors` 42, `agents/hosted` 56, `search` 67, `services/dealer` 560, `services/dealer/site` 160, `services/insights` 726, `clients/cli` 62, `clients/web` 181, `clients/dashboard` 131, `clients/car` 505, `tests/photos` 229, `tests/contract` 187 and `infra/scripts/entra` 107, plus the 133 of `data/generator` in CI (they need a browser), the Bicep and script checks. Every suite runs in [CI](.github/workflows/tests.yml).
 
 Not verified:
 
