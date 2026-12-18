@@ -20,12 +20,12 @@ export const NODES: Record<NodeId, MapNode> = {
   cli: { x: -11, y: 2, w: 2.8, d: 1.8, h: 0.8, label: "CLI", sub: "developers and scripts", group: "client" },
   ai: { x: -11, y: 6.5, w: 2.8, d: 1.8, h: 1.0, label: "Your own AI", sub: "ChatGPT · Claude · Copilot", group: "ext" },
   api: { x: -5, y: -1.5, w: 2.6, d: 3.2, h: 1.5, label: "Voltrieve API", sub: "Container Apps", group: "backend" },
-  doors: { x: -5, y: 4.2, w: 2.6, d: 1.8, h: 1.0, label: "MCP doors", sub: "one token, one door", group: "backend" },
+  doors: { x: -5, y: 4.2, w: 2.6, d: 1.8, h: 1.0, label: "MCP doors", sub: "the four doors of the API", group: "backend" },
   agent: { x: 0.5, y: -1.5, w: 3.0, d: 3.2, h: 2.0, label: "Agent", sub: "own loop · prompt · hosted", group: "backend" },
   foundry: { x: 6, y: -5, w: 2.8, d: 1.8, h: 1.3, label: "Foundry model", sub: "thinks, picks tools", group: "azure" },
   search: { x: 6, y: -1.5, w: 2.8, d: 1.8, h: 1.3, label: "Azure AI Search", sub: "manuals, trims, parts", group: "azure" },
   conv: { x: 6, y: 2, w: 2.8, d: 1.8, h: 1.0, label: "Conversations", sub: "the stored chat", group: "azure" },
-  dealer: { x: 6, y: 6.5, w: 2.8, d: 1.8, h: 1.2, label: "Dealer service", sub: "stock, prices, orders", group: "dealer" },
+  dealer: { x: 6, y: 6.5, w: 2.8, d: 1.8, h: 1.2, label: "Dealer service", sub: "stock, orders, its own door", group: "dealer" },
   dpage: { x: 10.6, y: 6.5, w: 2.6, d: 1.8, h: 0.9, label: "Dealer page", sub: "sales staff, live log", group: "dealer" },
 };
 

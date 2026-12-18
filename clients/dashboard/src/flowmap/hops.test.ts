@@ -198,8 +198,16 @@ describe("dealer log entries", () => {
   it("draws a door call to the dealer", () => {
     const { c, ready } = collect();
     c.dealer(dealer({}));
-    expect(ready[0].hops.map(short)).toEqual(["ai>dealer:stock_changed", expect.stringMatching(/^dealer>dpage/),
-      expect.stringMatching(/^dealer>ai/)]);
+    expect(ready[0].hops.map(short)).toEqual(["ai>dealer:stock_changed", "dealer>.:checked",
+      expect.stringMatching(/^dealer>dpage/), expect.stringMatching(/^dealer>ai/)]);
+  });
+
+  it("shows the dealer's own door and its check", () => {
+    const { c, ready } = collect();
+    c.dealer(dealer({}));
+    const [call, check] = ready[0].hops;
+    expect(call.detail).toContain("never passes the API");
+    expect(check.title).toBe("The dealer door checks");
   });
 
   it("draws a change on the staff page", () => {

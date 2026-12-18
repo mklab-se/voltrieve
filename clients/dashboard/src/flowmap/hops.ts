@@ -335,7 +335,9 @@ function fromDealer(e: DealerFlowEntry): FlowRequest | null {
   return {
     id, client: "ai", at: e.at, title: `Dealer door: ${e.kind}`, totalMs: null,
     hops: [
-      hop("ai", "dealer", e.kind, "An AI calls the dealer door", "As a person or as the dealer's own agent. The city comes from who it is."),
+      // The dealer's door is in the dealer service, not in the API with the other doors: the straight path is the true one.
+      hop("ai", "dealer", e.kind, "An AI calls the dealer door", "The dealer service has its own MCP door. The call never passes the API."),
+      hop("dealer", null, "checked", "The dealer door checks", "A person or the dealer's own agent, and its role. The city comes from who it is. It fails closed."),
       hop("dealer", "dpage", "live log", "The dealer page sees it", "A changed number flashes."),
       hop("dealer", "ai", "done", "The AI gets the answer", ""),
     ],
