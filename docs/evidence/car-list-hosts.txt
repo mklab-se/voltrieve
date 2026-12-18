@@ -41,7 +41,11 @@ car_models in ChatGPT, the same day, by the owner
   After that, from the scripted client: every picture link is on raw.githubusercontent.com and answers 200 image/jpeg,
   every brochure link is on the website and answers 200 application/pdf.
 
+  The owner asked the same question again in a new chat. ChatGPT worked for 1 min 11 s, and showed the pictures of the
+  Fjord, the Atlas and the Ragn at once, each with its facts and a brochure link, and then a table of all five cars
+  with the stock in Stockholm.
+
 Not verified
-  That ChatGPT shows the pictures at once after the move.
+  Why ChatGPT shows a picture from one address at once and asks first for the other.
   Claude and Microsoft 365 Copilot: not tried. The owner's demo uses ChatGPT.
   Whether the brochure opens in the browser: the test files on GitHub are sent as a download.
