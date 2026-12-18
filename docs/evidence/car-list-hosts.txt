@@ -26,12 +26,22 @@ So car_models gives a link in the data (way 1).
 car_models, deployed the same day, from the scripted client
   The door lists nine tools: car_models is there and the three test tools are gone.
   car_models gave five cars (Spark 310 km, Lumen 455, Ragn 530, Fjord 575, Atlas 610) with the prices of the dealer.
-  Each of the ten links points at the customer website and answers 200: the pictures as image/jpeg, the brochures as
+  Each of the ten links pointed at the customer website and answered 200: the pictures as image/jpeg, the brochures as
   application/pdf, so a brochure opens in the browser.
   The address of the website was set on the container app by hand (PUBLIC_FILES_URL), to the value that the Bicep gives,
   since a full provision was not run so close to a demo.
 
+car_models in ChatGPT, the same day, by the owner
+  "I'm looking for a car that would fit my lifestyle of going for long roadtrips, please list the ones available from
+  Voltrieve." ChatGPT called car_models and more tools by itself, worked for 54 s, ranked the five cars by range in a
+  table of its own, recommended the Fjord, and gave a brochure link for each car.
+  The pictures, then served from the website (azurestaticapps.net), were not shown: each was a grey box, "Unverified
+  image", with a button "Load image". In the host test the same pictures from raw.githubusercontent.com were shown at
+  once. So the picture links were moved to the public repository, and the brochures stay on the website.
+  After that, from the scripted client: every picture link is on raw.githubusercontent.com and answers 200 image/jpeg,
+  every brochure link is on the website and answers 200 application/pdf.
+
 Not verified
-  car_models in ChatGPT itself, with the question about long road trips.
+  That ChatGPT shows the pictures at once after the move.
   Claude and Microsoft 365 Copilot: not tried. The owner's demo uses ChatGPT.
   Whether the brochure opens in the browser: the test files on GitHub are sent as a download.

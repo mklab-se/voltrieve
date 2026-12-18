@@ -522,6 +522,8 @@ Three ways to hand over a picture were tried in ChatGPT on 2026-12-18 ([evidence
 
 The facts come from `data/voltrieve.yaml` through `voltrieve-data models`, into a file that ships with the API. A test holds its prices to the dealer service's. The pictures are the 400 kB originals, not smaller copies, to keep the build plain.
 
+The picture links point at the public repository on GitHub, and the brochure links at the website. With the pictures on the website's own address (`azurestaticapps.net`), ChatGPT drew a grey box, "Unverified image", with a button to load it, for all five cars. The same pictures from `raw.githubusercontent.com` were shown at once in the host test. Why ChatGPT trusts one address and not the other is not known here, and it may change. The website still serves the pictures, and `PUBLIC_PICTURES_URL` chooses the place.
+
 ## The Fabric lab
 
 Decided on 2026-12-15. The owner asked for the lab and its tables in the repository, and the choices below were made by the builder. The guide is [The Fabric lab](fabric-lab.md).
