@@ -10,6 +10,9 @@ class Settings(BaseSettings):
     cors_origins: str = ""  # comma separated list of allowed origins
     # Where the public sales material is served: the customer website. Empty means that no links are given.
     public_files_url: str = ""
+    # Where the car pictures are served, when that is not the website: <this>/<model>/hero.jpg. ChatGPT shows a
+    # picture from the public repository at once, and asks the person first for one from the website.
+    public_pictures_url: str = ""
     log_level: str = "INFO"
     applicationinsights_connection_string: str = ""
     log_analytics_workspace_id: str = ""  # the workspace holding VoltrieveInsights_CL

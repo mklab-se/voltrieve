@@ -542,10 +542,19 @@ async def test_the_cars_come_with_facts_a_picture_and_a_brochure(world):
     fjord = answered["models"][3]
     assert fjord == {**fjord, "name": "Voltrieve Fjord", "range_km": 575, "towing_kg": 2100,
                      "price_from": {"amount": 529000, "currency": "SEK"},
-                     "picture": "https://web.example.test/cars/fjord.jpg",
+                     "picture": "https://web.example.test/cars/fjord/hero.jpg",
                      "brochure": "https://web.example.test/brochures/voltrieve-fjord-brochure.pdf",
                      "source": "voltrieve-fjord-brochure.pdf"}
     assert world.built == [] and world.dealer_got == [] and world.docs.queries == world.parts.queries == []
+
+
+async def test_the_pictures_can_be_served_from_another_place(world):
+    """ChatGPT shows a picture from the public repository at once, and asks first for one from the website."""
+    world.app.state.settings = world.app.state.settings.model_copy(update={
+        "public_files_url": "https://web.example.test", "public_pictures_url": "https://pictures.example.test/images/"})
+    fjord = (await world.data("car_models"))["models"][3]
+    assert fjord["picture"] == "https://pictures.example.test/images/fjord/hero.jpg"
+    assert fjord["brochure"] == "https://web.example.test/brochures/voltrieve-fjord-brochure.pdf"
 
 
 async def test_the_cars_have_the_price_of_the_market(world):

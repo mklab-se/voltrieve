@@ -24,6 +24,8 @@ param hostedAgentName string
 param corsOrigins string
 @description('Where the public sales material is served: the customer website. The customer door links there.')
 param publicFilesUrl string
+@description('Where the car pictures are served, as <this>/<model>/hero.jpg. Empty means the website.')
+param publicPicturesUrl string = ''
 param appInsightsConnectionString string
 @description('Id (customerId) of the Log Analytics workspace with the usage insights.')
 param logAnalyticsWorkspaceId string
@@ -112,6 +114,7 @@ resource api 'Microsoft.App/containerApps@2026-07-01' = {
             { name: 'HOSTED_AGENT_NAME', value: hostedAgentName }
             { name: 'CORS_ORIGINS', value: corsOrigins }
             { name: 'PUBLIC_FILES_URL', value: publicFilesUrl }
+            { name: 'PUBLIC_PICTURES_URL', value: publicPicturesUrl }
             { name: 'AGENT_BACKEND', value: 'loop' }
             { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsightsConnectionString }
             { name: 'LOG_ANALYTICS_WORKSPACE_ID', value: logAnalyticsWorkspaceId }

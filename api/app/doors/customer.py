@@ -147,11 +147,12 @@ def tools(app: FastAPI) -> list[DoorTool]:
 
     async def car_models(market: Market = "SE") -> dict:
         files = app.state.settings.public_files_url.rstrip("/")
+        pictures = app.state.settings.public_pictures_url.rstrip("/") or f"{files}/cars"
         models = []
         for car in CAR_LIST:
             listed = {**car, "price_from": car["price_from"][market]}
             if files:  # without the address of the website there is nothing to link to
-                listed["picture"] = f"{files}/cars/{car['model']}.jpg"
+                listed["picture"] = f"{pictures}/{car['model']}/hero.jpg"
                 listed["brochure"] = f"{files}/brochures/{car['source']}"
             models.append(listed)
         return _from_voltrieve(models=models)

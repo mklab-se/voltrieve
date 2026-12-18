@@ -417,6 +417,8 @@ module apiApp 'modules/api-app.bicep' = {
     hostedAgentName: hostedAgentName
     corsOrigins: '${web.outputs.url},${car.outputs.url},${dashboard.outputs.url},http://localhost:5173,http://localhost:5174,http://localhost:5175'
     publicFilesUrl: web.outputs.url
+    // The pictures in the public repository: ChatGPT shows them at once, and asks first for one from the website.
+    publicPicturesUrl: 'https://raw.githubusercontent.com/mklab-se/voltrieve/main/data/design/images'
     appInsightsConnectionString: monitoring.outputs.appInsightsConnectionString
     logAnalyticsWorkspaceId: monitoring.outputs.logAnalyticsCustomerId
     storageAccountName: storage.outputs.name
