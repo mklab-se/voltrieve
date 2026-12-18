@@ -45,6 +45,7 @@ export interface Player {
   step(delta: 1 | -1): void;
   replay(id?: string): void;
   seek(hop: number): void;
+  /** The presenter came back to the map. Of what waited, the newest plays now: the others stay in the list. */
   shown(): void;
   view(): PlayerView;
 }
@@ -199,6 +200,11 @@ export function createPlayer(): Player {
     },
     shown() {
       away = 0;
+      if (paused || flows.length || !queue.length) return;
+      // Playing a backlog from the first makes the presenter wait for what just happened.
+      if (showing && !showing.replay) last = showing.request;
+      queue = [queue.at(-1)!];
+      showing = null;
     },
     view() {
       const hottest = Object.entries(heat).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;

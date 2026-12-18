@@ -26,8 +26,25 @@ const SAMPLE = [
 // Everything sent has one sequence number, as the API does. Steps hold names and numbers only.
 let seq = 0;
 const streams = new Set();
+// As the API does: the last turns and door calls are kept, and sent again, without a sequence number, when a stream opens.
+const recentTurns = new Map();
+const recentDoors = [];
+const promptTexts = new Map();
+const keep = (event, data) => {
+  if (event === "turn") recentTurns.set(data.turn_id, { ...recentTurns.get(data.turn_id), ...data });
+  if (event === "door") recentDoors.push(data);
+  while (recentTurns.size > 50) recentTurns.delete(recentTurns.keys().next().value);
+  while (recentDoors.length > 50) recentDoors.shift();
+};
 const send = (event, data, filter = () => true) => {
+  keep(event, data);
   for (const s of streams) if (filter(s)) s.res.write(`event: ${event}\ndata: ${JSON.stringify({ ...data, seq: ++seq })}\n\n`);
+};
+/** A turn starts. The prompt goes only to a stream that asked for prompts. */
+const start = (base, prompt) => {
+  promptTexts.set(base.turn_id, prompt);
+  keep("turn", { ...base, outcome: "running" });
+  for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
 };
 const later = (ms, fn) => setTimeout(fn, ms);
 
@@ -42,7 +59,7 @@ function playTurn(kind, n) {
   if (kind === "wipers") {
     const prompt = "Turn on the wipers";
     Object.assign(base, { backend: "loop", client: "car" });
-    for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+    start(base, prompt);
     step("backend_selected", { backend: "loop" });
     step("model_called", { elapsed_ms: 40 });
     later(300, () => { step("client_tool_requested", { tool: "set_wipers", elapsed_ms: 880 }); turn({ outcome: "client_tool" }); });
@@ -53,7 +70,7 @@ function playTurn(kind, n) {
   if (kind === "versions") {
     const prompt = "I want another car. Explain the Fjord versions and what they cost.";
     Object.assign(base, { backend: "prompt", client: "web" });
-    for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+    start(base, prompt);
     step("backend_selected", { backend: "prompt" });
     step("conversation_created", { elapsed_ms: 20 });
     step("model_called", { elapsed_ms: 80 });
@@ -73,7 +90,7 @@ function playTurn(kind, n) {
   }
   const [backend, prompt, tools, kbs] = SAMPLE[n % SAMPLE.length];
   Object.assign(base, { user: randomUUID().slice(0, 12), backend, client: ["car", "web", "cli"][n % 3] });
-  for (const s of streams) s.res.write(`event: turn\ndata: ${JSON.stringify({ ...base, prompt: s.prompts ? prompt : null, outcome: "running", seq: ++seq })}\n\n`);
+  start(base, prompt);
   step("backend_selected", { backend });
   step("model_called", { elapsed_ms: 30 });
   tools.forEach((tool, i) => later(200 + i * 100, () => { step("server_tool_called", { tool, elapsed_ms: 700 + i }); step("server_tool_returned", { tool, duration_ms: 120, elapsed_ms: 900 + i }); }));
@@ -91,6 +108,7 @@ function playTurn(kind, n) {
 
 // MOCK_PACE: milliseconds between made-up turns (2500 by default). 0 sends none by itself: then
 // GET /mock/play?kind=wipers|versions|sample, or /mock/play?burst=30, sends them on demand.
+// GET /mock/drop ends the open streams, and /mock/drop?quiet=1 makes them go silent, to try what the page does then.
 const PACE = Number(process.env.MOCK_PACE ?? 2500);
 let played = 0;
 if (PACE > 0) setInterval(() => streams.size && playTurn("sample", played++), PACE);
@@ -99,9 +117,17 @@ function liveFeed(req, res, prompts) {
   res.writeHead(200, { ...CORS, "Content-Type": "text/event-stream", "Cache-Control": "no-cache" });
   const stream = { res, prompts };
   streams.add(stream);
-  res.write(`event: summary\ndata: ${JSON.stringify({ active_users: 3, turns: 41 })}\n\n`);
-  req.on("close", () => streams.delete(stream));
+  const summary = () => res.write(`event: summary\ndata: ${JSON.stringify({ active_users: 3, turns: 41 })}\n\n`);
+  summary();
+  for (const t of recentTurns.values()) res.write(`event: turn\ndata: ${JSON.stringify({ ...t, prompt: prompts ? (promptsOf(t.turn_id) ?? null) : null })}\n\n`);
+  for (const d of recentDoors) res.write(`event: door\ndata: ${JSON.stringify(d)}\n\n`);
+  stream.beat = setInterval(summary, 10_000); // as the API: a summary every 10 s, which also shows the stream is alive
+  req.on("close", () => {
+    clearInterval(stream.beat);
+    streams.delete(stream);
+  });
 }
+const promptsOf = (id) => promptTexts.get(id);
 
 // GET /admin/insights: made-up totals, rounded to five. The real source has fewer people, a sample and gaps.
 const TOPICS = {
@@ -169,6 +195,16 @@ createServer((req, res) => {
       return;
     }
     liveFeed(req, res, req.url.includes("prompts=true"));
+    return;
+  }
+  if (req.method === "GET" && req.url?.startsWith("/mock/drop")) {
+    // Ends every open stream, as a restart or a lost network does. ?quiet=1 goes silent instead: no end, no more data.
+    for (const s of [...streams]) {
+      clearInterval(s.beat);
+      streams.delete(s);
+      if (!req.url.includes("quiet=1")) s.res.destroy();
+    }
+    res.writeHead(204, CORS).end();
     return;
   }
   if (req.method === "GET" && req.url?.startsWith("/mock/play")) {

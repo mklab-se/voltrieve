@@ -30,6 +30,8 @@ export interface FlowRequest {
 }
 
 export interface Collector {
+  /** The API's stream opened. From the second time on, what it sends again and was never seen is played. */
+  opened(): void;
   turn(t: FeedTurn): void;
   step(s: FeedStep): void;
   door(d: DoorCall): void;
@@ -50,6 +52,7 @@ const DOOR_DEALER = new Set(["check_car_stock", "check_part_stock", "car_prices"
 
 const CLIENT_TOOL_WAIT_MS = 30_000;
 const STRAY_MS = 10_000;
+const KNOWN = 500;
 
 const CLIENTS: Record<string, NodeId> = { car: "car", web: "web", cli: "cli", mcp: "ai" };
 const clientNode = (client: string | undefined): NodeId => CLIENTS[client ?? ""] ?? "cli";
@@ -73,9 +76,21 @@ interface Pending {
 }
 
 /** Turn the feed's events into requests made of hops. */
-export function createCollector(ready: (r: FlowRequest, play: boolean) => void): Collector {
+export function createCollector(deliver: (r: FlowRequest, play: boolean) => void): Collector {
   const pending = new Map<string, Pending>();
   const strays = new Map<string, { since: number; steps: FeedStep[] }>();
+  const known = new Set<string>(); // the ids of what was handed over, the oldest first
+  let opens = 0;
+
+  function ready(r: FlowRequest, play: boolean) {
+    known.delete(r.id);
+    known.add(r.id);
+    if (known.size > KNOWN) known.delete(known.values().next().value!);
+    deliver(r, play);
+  }
+  /** Sent when the stream opens: history the first time. After that, what is new happened while the stream
+   *  was gone, and is played like anything else. */
+  const missed = (id: string) => opens > 1 && !known.has(id);
 
   function hand(p: Pending) {
     pending.delete(p.id);
@@ -84,12 +99,15 @@ export function createCollector(ready: (r: FlowRequest, play: boolean) => void):
   }
 
   return {
+    opened() {
+      opens++;
+    },
     turn(t) {
       const seq = (t as FeedTurn & { seq?: number }).seq;
       let p = pending.get(t.turn_id);
       if (seq === undefined && !p) {
-        // From before the page opened. A turn still running is followed from here on.
-        if (t.outcome !== "running") return ready(fromSummary(t), false);
+        // From before the page opened, or from while the stream was gone. A turn still running is followed from here on.
+        if (t.outcome !== "running") return ready(fromSummary(t), missed(t.turn_id));
       }
       if (!p) {
         p = { id: t.turn_id, at: typeof t.at === "number" ? t.at * 1000 : Date.now(), client: clientNode(t.client), items: [], waitingSince: null };
@@ -114,8 +132,9 @@ export function createCollector(ready: (r: FlowRequest, play: boolean) => void):
     },
     door(d) {
       const r = fromDoor(d);
-      // Without a sequence number it is one of the recent calls sent when the stream opens: list it, do not play it.
-      if (r) ready(r, (d as DoorCall & { seq?: number }).seq !== undefined);
+      // Without a sequence number it is one of the recent calls sent when the stream opens: list it, and play
+      // it only when it happened while the stream was gone.
+      if (r) ready(r, (d as DoorCall & { seq?: number }).seq !== undefined || missed(r.id));
     },
     dealer(e) {
       const r = fromDealer(e);

@@ -1,4 +1,4 @@
-import { createSseParser } from "../sse";
+import { readEvents } from "../stream";
 
 /** Where a dealer log entry came from: Runa through the API, a door, or the staff page. */
 export type DealerSource = "api" | "door" | "staff";
@@ -22,27 +22,31 @@ export function dealerEntry(raw: unknown): DealerFlowEntry | null {
   return { kind: kind.slice(0, 40), source, at: time };
 }
 
-/** Follow the dealer's live log (the dealer page's own stream) until the signal aborts or it ends. */
-export async function* streamDealer(dealerUrl: string, token: string, signal: AbortSignal): AsyncGenerator<DealerFlowEntry> {
-  const response = await fetch(`${dealerUrl.replace(/\/+$/, "")}/staff/events`, {
-    headers: { Accept: "text/event-stream", Authorization: `Bearer ${token}` },
-    signal,
-  });
-  if (!response.ok || !response.body) throw new Error(`The dealer log answered ${response.status}.`);
-  const parser = createSseParser();
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  for (;;) {
-    const { value, done } = await reader.read();
-    for (const m of done ? parser.flush() : parser.feed(value)) {
-      if (m.event !== "log") continue;
-      let entry: DealerFlowEntry | null = null;
-      try {
-        entry = dealerEntry(JSON.parse(m.data));
-      } catch {
-        entry = null;
-      }
-      if (entry) yield entry;
+/** The service sends a keepalive every 15 s. After this long without one, the connection is dead. */
+const SILENCE_MS = 45_000;
+
+/** Where a reader is in the log: the id of the last entry it saw. */
+export interface Place {
+  after?: number;
+}
+
+/** Follow the dealer's live log (the dealer page's own stream) until the signal aborts or it ends.
+ *  The service ends it with the token, at the latest after 30 minutes. With a `place`, the next call first
+ *  gets what happened since the last one, so nothing is lost between two streams. */
+export async function* streamDealer(dealerUrl: string, token: string, signal: AbortSignal, place: Place = {}): AsyncGenerator<DealerFlowEntry> {
+  const url = `${dealerUrl.replace(/\/+$/, "")}/staff/events${place.after === undefined ? "" : `?after=${place.after}`}`;
+  const init = { headers: { Accept: "text/event-stream", Authorization: `Bearer ${token}` } };
+  for await (const m of readEvents(url, init, signal, SILENCE_MS, "The dealer log")) {
+    if (m.event !== "log") continue;
+    let entry: DealerFlowEntry | null = null;
+    try {
+      const raw: unknown = JSON.parse(m.data);
+      const id = (raw as { id?: unknown } | null)?.id;
+      if (typeof id === "number") place.after = id;
+      entry = dealerEntry(raw);
+    } catch {
+      entry = null;
     }
-    if (done) return;
+    if (entry) yield entry;
   }
 }

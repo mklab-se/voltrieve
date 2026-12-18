@@ -1,4 +1,4 @@
-import { createSseParser } from "./sse";
+import { readEvents } from "./stream";
 
 /** One turn on the live feed, as GET /admin/live sends it. The prompt is null unless asked for. */
 export interface FeedTurn {
@@ -67,6 +67,8 @@ export type FeedMessage =
   | { event: "step"; data: FeedStep }
   | { event: "reset" }; // a new connection: the API sends the recent turns again
 
+/** The API sends a summary every 10 s. After this long without anything, the connection is dead. */
+const FEED_SILENCE_MS = 30_000;
 export const FEED_SIZE = 50;
 export const DOOR_CALLS = 30;
 export const DASHBOARD_ROLE = "Dashboard.View";
@@ -165,16 +167,7 @@ export function buildLiveRequest(apiUrl: string, token: string, prompts: boolean
 /** Stream the live feed until the signal aborts or the server ends it. */
 export async function* streamLive(apiUrl: string, token: string, prompts: boolean, signal: AbortSignal): AsyncGenerator<FeedMessage> {
   const { url, init } = buildLiveRequest(apiUrl, token, prompts);
-  const response = await fetch(url, { ...init, signal });
-  if (!response.ok || !response.body) throw new Error(`The dashboard feed answered ${response.status}.`);
-  const parser = createSseParser();
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  for (;;) {
-    const { value, done } = await reader.read();
-    const messages = done ? parser.flush() : parser.feed(value);
-    for (const m of messages) {
-      if (m.event === "summary" || m.event === "turn" || m.event === "door" || m.event === "step") yield { event: m.event, data: JSON.parse(m.data) } as FeedMessage;
-    }
-    if (done) return;
+  for await (const m of readEvents(url, init, signal, FEED_SILENCE_MS, "The dashboard feed")) {
+    if (m.event === "summary" || m.event === "turn" || m.event === "door" || m.event === "step") yield { event: m.event, data: JSON.parse(m.data) } as FeedMessage;
   }
 }

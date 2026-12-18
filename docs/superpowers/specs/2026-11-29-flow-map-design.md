@@ -25,7 +25,7 @@ The owner shows Voltrieve to clients, often in a room with one screen. The car n
 - Every request that happens while the page is open is drawn, in the order its steps really happened, with the real time of each step beside it.
 - One request at a time: the camera moves to each hop, a packet travels it, and a panel explains the step in one plain sentence.
 - Many at once (four or more waiting): no explanation per step. The map zooms out, packets run in parallel, and paths warm from cyan to ember with use. The panel names the busiest path.
-- Requests that came while the tab was hidden wait, and play from the first when the presenter comes back, marked as delayed with how long ago they happened.
+- Requests that came while the map was not on screen wait. When the presenter comes back, the newest plays at once, marked as delayed with how long ago it happened, and the others are in the list. (Changed on 2026-12-18: playing them from the first made the presenter wait for what just happened. See the decision "The flow map shows the newest first, and loses nothing to a broken stream".)
 - Replay: <kbd>R</kbd> replays the last request, and a click on one in the list replays that one. <kbd>Space</kbd> pauses, and <kbd>←</kbd> <kbd>→</kbd> step back and forth. The timeline segments can be clicked.
 
 ## Non-goals

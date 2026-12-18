@@ -328,11 +328,11 @@ class Stream:
 
 
 @asynccontextmanager
-async def open_stream(app, token):
+async def open_stream(app, token, query=b""):
     stream = Stream()
     scope = {
         "type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": "GET", "scheme": "http",
-        "path": "/staff/events", "raw_path": b"/staff/events", "query_string": b"", "root_path": "",
+        "path": "/staff/events", "raw_path": b"/staff/events", "query_string": query, "root_path": "",
         "headers": [(b"authorization", f"Bearer {token}".encode())], "client": ("c", 1), "server": ("t", 80),
     }  # fmt: skip
     stream.task = asyncio.create_task(app(scope, stream.receive, stream.send))
@@ -362,6 +362,31 @@ async def test_the_stream_sends_what_happens_after_it_opened(app, staff_token, r
         data = [line.removeprefix("data: ") for line in stream.text.splitlines() if line.startswith("data: ")]
         assert json.loads(data[1]) == {**json.loads(data[1]), "kind": "order", "number": "VO-1001", "who": "Runa"}
         assert "prices" not in stream.text and ADDRESS not in stream.text
+
+
+async def test_a_reader_that_comes_back_gets_what_it_missed(app, staff_token, rep, runa):
+    """The flow map's stream ends with its token. What happens before it is back must not be lost."""
+    await rep.post("/staff/stock", json={"model": "spark", "city": "Stockholm", "change": 1})
+    seen = app.state.hub.latest()[-1]["id"]
+    await rep.post("/staff/stock", json={"model": "spark", "city": "Stockholm", "change": -1})  # while it was gone
+    async with open_stream(app, staff_token(), f"after={seen}".encode()) as stream:
+        await stream.until(lambda text: "event: log\n" in text)
+        await rep.post("/staff/stock", json={"model": "spark", "city": "Stockholm", "change": 1})
+        await stream.until(lambda text: text.count("event: log\n") == 2)
+        data = [json.loads(line.removeprefix("data: ")) for line in stream.text.splitlines() if line.startswith("data: {\"id")]
+        assert [entry["id"] for entry in data] == [seen + 1, seen + 2]  # each once, in order
+
+
+async def test_a_reader_that_does_not_ask_gets_nothing_old(app, staff_token, rep):
+    await rep.post("/staff/stock", json={"model": "spark", "city": "Stockholm", "change": 1})
+    async with open_stream(app, staff_token()) as stream:
+        app.state.hub.changed()
+        await stream.until(lambda text: "changed" in text)
+        assert stream.events() == ["changed"]
+
+
+async def test_after_must_be_a_number(rep):
+    assert (await rep.get("/staff/events", params={"after": "x"})).status_code == 422
 
 
 async def test_the_stream_sends_a_keepalive(app, staff_token, monkeypatch):

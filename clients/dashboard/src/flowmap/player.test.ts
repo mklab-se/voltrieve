@@ -149,6 +149,46 @@ describe("while away", () => {
     expect(p.view().away).toBe(0);
   });
 
+  it("shows the newest at once when the presenter comes back, and lists the others", () => {
+    const p = createPlayer();
+    const [a, b, c] = [req(), req(), req()];
+    p.arrive(a, false);
+    p.tick(HOP_MS, NOW); // a is on screen when the tab is hidden
+    p.arrive(b, true);
+    p.arrive(c, true);
+    p.shown();
+    p.tick(0, NOW);
+    expect(p.view().showing).toMatchObject({ request: c, hop: 0 });
+    expect(p.view().recent).toEqual([c, b, a]);
+    p.tick(HOP_MS * 4 + HOLD_MS + 1, NOW);
+    p.tick(0, NOW);
+    expect(p.view().showing).toBeNull(); // the older ones do not play afterwards
+    p.replay(b.id);
+    expect(p.view().showing?.request).toBe(b); // but a click still plays one
+  });
+
+  it("goes on with the one on screen when nothing newer came", () => {
+    const p = createPlayer();
+    const a = req();
+    p.arrive(a, false);
+    p.tick(HOP_MS, NOW);
+    p.shown();
+    p.tick(0, NOW);
+    expect(p.view().showing).toMatchObject({ request: a, hop: 1 });
+  });
+
+  it("leaves a paused request alone", () => {
+    const p = createPlayer();
+    const [a, b, c] = [req(), req(), req()];
+    p.arrive(a, false);
+    p.tick(0, NOW);
+    p.toggle();
+    p.arrive(b, true);
+    p.arrive(c, true);
+    p.shown();
+    expect(p.view().showing?.request).toBe(a);
+  });
+
   it("lists a remembered request without playing it", () => {
     const p = createPlayer();
     const old = req();

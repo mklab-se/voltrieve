@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Auth } from "../auth";
 import { streamLive } from "../dashboard";
-import { streamDealer } from "../flowmap/dealer";
+import { streamDealer, type Place } from "../flowmap/dealer";
 import { aim, draw, ease, OVERVIEW, readPalette, type Camera, type Palette } from "../flowmap/draw";
 import { createCollector } from "../flowmap/hops";
 import { NODES } from "../flowmap/layout";
@@ -12,9 +12,13 @@ interface Props {
   auth: Auth;
   dealerUrl?: string;
   dealerScope?: string;
+  /** False while another tab of the dashboard is shown. The map keeps listening, and draws nothing. */
+  active?: boolean;
 }
 
 const MIN_WIDTH = 1024;
+// A stream that ended by itself comes back at once. One that failed waits, so a service that is down is not hammered.
+const AGAIN_MS = 1000, AGAIN_FAILED_MS = 5000;
 const PANEL_MS = 100; // how often the panels catch up with the canvas
 
 const MODE: Record<Mode, string> = {
@@ -27,12 +31,15 @@ const ago = (at: number) => {
 const real = (ms: number | null) => (ms === null ? null : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(2)} s`);
 
 /** Every request that happens while it is open, drawn across a map of Voltrieve, slowed down to be followed. */
-export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
+export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope, active = true }: Props) {
   const player = useMemo(() => createPlayer(), []);
+  const onScreen = useRef(active);
+  onScreen.current = active;
   const collector = useMemo(
-    () => createCollector((r, play) => (play ? player.arrive(r, document.hidden) : player.remember(r))),
+    () => createCollector((r, play) => (play ? player.arrive(r, document.hidden || !onScreen.current) : player.remember(r))),
     [player],
   );
+  const dealerPlace = useMemo<Place>(() => ({}), []);
   const [view, setView] = useState<PlayerView>(() => player.view());
   const [showPrompts, setShowPrompts] = useState(false);
   const [connected, setConnected] = useState(false);
@@ -47,19 +54,24 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
     const ctrl = new AbortController();
     let retry: ReturnType<typeof setTimeout> | undefined;
     async function connect() {
+      let again = AGAIN_MS;
       try {
         const token = await auth.getToken();
         setConnected(true);
+        let first = true;
         for await (const m of streamLive(apiUrl, token, showPrompts, ctrl.signal)) {
+          if (first) collector.opened(); // only a stream that answered: it starts with a summary
+          first = false;
           if (m.event === "turn") collector.turn(m.data);
           else if (m.event === "step") collector.step(m.data);
           else if (m.event === "door") collector.door(m.data);
         }
       } catch {
         if (ctrl.signal.aborted) return;
+        again = AGAIN_FAILED_MS;
       }
       setConnected(false);
-      if (!ctrl.signal.aborted) retry = setTimeout(() => void connect(), 5000);
+      if (!ctrl.signal.aborted) retry = setTimeout(() => void connect(), again);
     }
     void connect();
     return () => {
@@ -81,26 +93,28 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
         if (!ctrl.signal.aborted) setDealer("needs");
         return;
       }
+      let again = AGAIN_MS; // the service ends the stream with the token: come back at once, from where it stopped
       try {
         setDealer("on");
-        for await (const e of streamDealer(dealerUrl!, token, ctrl.signal)) collector.dealer(e);
+        for await (const e of streamDealer(dealerUrl!, token, ctrl.signal, dealerPlace)) collector.dealer(e);
       } catch {
         if (ctrl.signal.aborted) return;
         setDealer("failed");
+        again = AGAIN_FAILED_MS;
       }
-      if (!ctrl.signal.aborted) retry = setTimeout(() => void connect(false), 10_000);
+      if (!ctrl.signal.aborted) retry = setTimeout(() => void connect(false), again);
     }
     void connect(dealerTry > 0);
     return () => {
       ctrl.abort();
       clearTimeout(retry);
     };
-  }, [dealerUrl, dealerScope, auth, collector, dealerTry]);
+  }, [dealerUrl, dealerScope, auth, collector, dealerTry, dealerPlace]);
 
   // The canvas: one loop that moves time, the camera and the picture.
   useEffect(() => {
     const el = canvas.current;
-    if (!el || !wide) return;
+    if (!el || !wide || !active) return;
     const ctx = el.getContext("2d");
     if (!ctx) return;
     let cam: Camera = { ...OVERVIEW };
@@ -137,10 +151,19 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
       theme.disconnect();
       dark.removeEventListener("change", repaint);
     };
-  }, [player, collector, wide]);
+  }, [player, collector, wide, active]);
 
-  // The presenter's keys, and coming back to the tab.
+  // The presenter's keys, and coming back to the map: from another browser tab, or from another tab of the dashboard.
   useEffect(() => {
+    if (!active) return;
+    const back = () => {
+      const away = player.view().away;
+      if (away > 1) setBanner(`${away} requests happened while you were away. This is the latest. The others are in the list.`);
+      else if (away) setBanner("1 request happened while you were away.");
+      player.shown();
+      setView(player.view());
+    };
+    back();
     const keys = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && ["INPUT", "BUTTON", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
@@ -154,10 +177,7 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
       setView(player.view());
     };
     const visible = () => {
-      if (document.hidden) return;
-      const away = player.view().away;
-      if (away) setBanner(`${away} request${away > 1 ? "s" : ""} happened while you were away. Playing from the first.`);
-      player.shown();
+      if (!document.hidden) back();
     };
     const resize = () => setWide(window.innerWidth >= MIN_WIDTH);
     addEventListener("keydown", keys);
@@ -168,7 +188,7 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
       document.removeEventListener("visibilitychange", visible);
       removeEventListener("resize", resize);
     };
-  }, [player]);
+  }, [player, active]);
 
   useEffect(() => {
     if (!banner) return;
@@ -176,7 +196,7 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
     return () => clearTimeout(timer);
   }, [banner]);
 
-  if (!wide) return <p className="flow-narrow">The flow map needs a screen at least {MIN_WIDTH} pixels wide.</p>;
+  if (!wide) return <p className="flow-narrow" hidden={!active}>The flow map needs a screen at least {MIN_WIDTH} pixels wide.</p>;
 
   const showing = view.showing;
   const stages = showing ? stagesOf(showing.request) : [];
@@ -186,7 +206,7 @@ export function FlowMap({ apiUrl, auth, dealerUrl, dealerScope }: Props) {
     : null;
 
   return (
-    <section className="flow" aria-label="Flow map">
+    <section className="flow" aria-label="Flow map" hidden={!active}>
       <canvas ref={canvas} className="flow-canvas" aria-hidden="true" />
       <div className="flow-top">
         <span className={`flow-badge flow-${view.mode}`}>

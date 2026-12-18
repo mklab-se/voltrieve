@@ -1,5 +1,5 @@
 import asyncio
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from app.hub import LOG_SIZE, QUEUE_SIZE, Hub
 
@@ -7,7 +7,7 @@ NOW = datetime(2026, 11, 24, 12, 0, tzinfo=UTC)
 
 
 async def test_an_entry_has_every_field():
-    hub = Hub(lambda: NOW)
+    hub = Hub(lambda: NOW, first_id=1)
     hub.add("prices", "Runa")
     more = {"model": "spark", "city": "Malmö", "number": "VO-1001", "result": "r", "correlation_id": "c"}
     hub.add("order", "Runa", client="web", **more)
@@ -23,7 +23,7 @@ async def test_an_entry_has_every_field():
 
 
 async def test_it_keeps_the_latest_200():
-    hub = Hub()
+    hub = Hub(first_id=1)
     for _ in range(LOG_SIZE + 5):
         hub.add("prices", "Runa")
     kept = [entry["id"] for entry in hub.latest()]
@@ -44,7 +44,7 @@ async def test_every_subscriber_gets_every_item_in_order():
 
 
 async def test_clear_empties_the_log_and_the_ids_go_on():
-    hub = Hub()
+    hub = Hub(first_id=1)
     hub.add("prices", "Runa")
     hub.clear()
     assert hub.latest() == []
@@ -92,3 +92,21 @@ async def test_the_caller_cannot_change_the_log():
     hub.add("prices", "Runa")
     hub.latest().clear()
     assert len(hub.latest()) == 1
+
+
+async def test_the_ids_go_on_after_a_restart():
+    """A reader that comes back asks for what is newer than the last id it saw, also from a new process."""
+    before = Hub(lambda: NOW)
+    for _ in range(50):
+        before.add("prices", "Runa")
+    after = Hub(lambda: NOW + timedelta(seconds=1))
+    after.add("prices", "Runa")
+    assert after.latest()[0]["id"] > before.latest()[-1]["id"]
+
+
+async def test_after_gives_what_is_newer_than_an_id():
+    hub = Hub(first_id=1)
+    for kind in ("prices", "stock", "order"):
+        hub.add(kind, "Runa")
+    assert [e["kind"] for e in hub.after(1)] == ["stock", "order"]
+    assert hub.after(3) == []

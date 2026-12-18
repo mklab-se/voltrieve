@@ -40,6 +40,17 @@ describe("streamDealer", () => {
     expect((fetch.mock.calls[0][1] as RequestInit).headers).toMatchObject({ Authorization: "Bearer tok" });
   });
 
+  it("remembers the last id it saw, and asks for what came after it the next time", async () => {
+    const log = (id: number) => `event: log\ndata: ${JSON.stringify({ id, at: AT, kind: "stock", who: "Runa", client: null })}\n\n`;
+    const fetch = vi.fn(async (_url: string, _init: RequestInit) => new Response(log(7) + log(8), { status: 200 }));
+    vi.stubGlobal("fetch", fetch);
+    const place: { after?: number } = {};
+    for (let i = 0; i < 2; i++) for await (const _ of streamDealer("https://dealer", "tok", new AbortController().signal, place)) { /* */ }
+    vi.unstubAllGlobals();
+    expect(place.after).toBe(8);
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(["https://dealer/staff/events", "https://dealer/staff/events?after=8"]);
+  });
+
   it("throws on a refusal", async () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 403 }));
     const run = async () => { for await (const _ of streamDealer("https://d", "t", new AbortController().signal)) { /* */ } };

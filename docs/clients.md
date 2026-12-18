@@ -137,7 +137,7 @@ The third page (`#flow`) draws Voltrieve as a map and moves every request across
 
 - **One request at a time.** The camera moves to each hop, a packet travels it, and a panel says what happens in one sentence, with what it took in reality. "Turn on the wipers" goes from the car up to the agent, the model picks `set_wipers`, the call goes back down to the car, the car does it itself, and the answer comes back.
 - **Many at once.** When four or more wait, the map zooms out and shows the flow instead: small packets in parallel, and paths that grow warmer with use. The panel names the busiest path.
-- **Afterwards.** What arrives while the tab is hidden waits, and plays from the first when you come back, marked as delayed. **R** replays the last request, a click in the list replays any of them, **Space** pauses, and the arrow keys step back and forth.
+- **Afterwards.** The map keeps listening while the browser tab is hidden, and behind the dashboard's other pages once it was opened. When you come back, the newest request plays at once, marked as delayed when it is old, and the others are in the list to click. A stream that was gone for a while (a laptop that slept, a network that changed) is noticed within 45 seconds, and what happened meanwhile is played when it is back. **R** replays the last request, a click in the list replays any of them, **Space** pauses, and the arrow keys step back and forth.
 
 ![The flow map: a tilted map of Voltrieve, a packet on its way from the agent to the Foundry model, and the panel "The model gets the question"](images/flow-map.webp)
 

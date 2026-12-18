@@ -275,3 +275,25 @@ describe("what the review found", () => {
     expect(ready).toEqual([]);
   });
 });
+
+describe("after the stream was gone for a while", () => {
+  const ended = (id: string): FeedTurn => ({ turn_id: id, at: 1000, user: "u", backend: "loop", prompt: null, outcome: "answered", client: "web", tools: ["get_prices"] });
+  const call = (id: number): DoorCall => ({ id, at: 2000 + id, door: "car", tool: "honk", app: "Claude", result: "done", elapsed_ms: 5 });
+
+  it("plays what happened meanwhile, and only that", () => {
+    const { c, ready, played } = collect();
+    c.opened();
+    c.turn(ended("old")); // from before the page opened
+    c.door(call(1));
+    c.turn(turn({ turn_id: "seen" }));
+    c.turn(turn({ turn_id: "seen", outcome: "answered" }));
+    expect(played).toEqual([false, false, true]);
+    c.opened(); // the stream came back: the API sends its recent turns and door calls again
+    for (const id of ["old", "seen", "missed"]) c.turn(ended(id));
+    c.door(call(1));
+    c.door(call(2));
+    const again = ready.slice(3).map((r, i) => [r.id, played[3 + i]]);
+    expect(again).toEqual([["old", false], ["seen", false], ["missed", true], [`door-1-${2001}`, false], [`door-2-${2002}`, true]]);
+    expect(path(ready[5])).toEqual(["web>api", "api>agent", "agent>dealer", "dealer>agent", "agent>api", "api>web"]);
+  });
+});

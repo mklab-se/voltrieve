@@ -86,6 +86,20 @@ The routing suite, three repeats, 423 turns each, before the deploy and after it
   are extra searches of the documents (wipers-fjord, mirror-no-side), known from earlier runs and different from run to
   run. Both runs exit 1 for them. Publishing a step changes no route: it is a put_nowait on a queue.
 
+Coming back to the map, and broken streams, 2026-12-18 (the page in a browser against the mock, not the deployed system)
+  Tests: clients/dashboard 130 passed, services/dealer 560 passed.
+  One turn while connected                              plays, badge Live
+  The stream is ended, and a turn runs while it is gone  the page says Reconnecting, connects again after 5 s, and the turn
+                                                         is in the list and plays
+  The stream goes silent, and a turn and a door call run  after 30 s the page says Reconnecting, 5 s later Connected, and
+                                                         both play, badge "Delayed · happened 31 s ago"
+  Two turns while the Live page is shown                 back on the map: the newest plays at once, the banner says "2 requests
+                                                         happened while you were away. This is the latest. The others are in
+                                                         the list.", and both are in the list
+  Not run in a browser: the dealer log's "after" (tests only), and a browser tab that was really hidden.
+  The deployed API's /admin/live, read with curl for 9 minutes: still open when curl stopped, 2601 bytes. So Azure does
+  not end the API's stream by itself within that time. The breaks come from the network, a sleeping laptop or a restart.
+
 Not verified
   The Flow map in a signed-in browser against the deployed API, the dealer log there with the second token,
   and a real demo on one screen.

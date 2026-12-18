@@ -21,9 +21,10 @@ def utc_now() -> datetime:
 
 
 class Hub:
-    def __init__(self, clock: Callable[[], datetime] = utc_now):
+    def __init__(self, clock: Callable[[], datetime] = utc_now, first_id: int | None = None):
         self._clock = clock
-        self._ids = itertools.count(1)
+        # From the time, so that the ids go on after a restart: a reader that comes back asks by id.
+        self._ids = itertools.count(int(clock().timestamp() * 1000) if first_id is None else first_id)
         self._log: deque[dict] = deque(maxlen=LOG_SIZE)
         self._queues: set[asyncio.Queue[Item]] = set()
 
@@ -58,6 +59,10 @@ class Hub:
     def latest(self) -> list[dict]:
         """The oldest first."""
         return list(self._log)
+
+    def after(self, entry_id: int) -> list[dict]:
+        """What a reader missed that last saw this id. The oldest first."""
+        return [entry for entry in self._log if entry["id"] > entry_id]
 
     def changed(self) -> None:
         """The stock or the orders changed."""

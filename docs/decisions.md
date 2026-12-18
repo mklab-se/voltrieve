@@ -501,6 +501,17 @@ The flow map needs the hops of each request, in order and live. Three ways were 
 
 The dealer's own door does not pass the API, so the page reads the dealer page's live log too. That takes CORS on the dealer service for the dashboard's address only, reading only, and a delegated permission to the dealer's `manage_as_user` with admin consent. The person still needs `Dealer.Manage`. The other way, the dealer service sending its door calls to the API, would add a call between the services for a demo page.
 
+### The flow map shows the newest first, and loses nothing to a broken stream
+
+In demos the map fell behind, and some calls never showed. Four causes were found in the code, and each has a test.
+
+- **A backlog played from the first.** One to three requests that came while the tab was hidden played in order, 10 to 25 seconds each, before the one the presenter wanted to show. Now the newest plays at once and the others stay in the list. Four or more still play together as a flow.
+- **The map stopped listening behind the other pages.** Only one page of the dashboard existed at a time, so a visit to **Live** threw the map's requests away. Now the map, once opened, stays and listens behind the other pages, and draws nothing there. It costs one more open stream to the API while the dashboard is open, and no new idle cost: the Live page already holds one.
+- **A dead stream looked connected.** A stream cut without an end (a laptop that slept, a network that changed) was never noticed, so nothing more arrived until a reload. Both services say something at least every 15 seconds, so the page now gives up after 30 seconds of silence from the API and 45 from the dealer service, and connects again. The dealer page already did this.
+- **What happened while a stream was gone was dropped.** The API sends its recent turns and door calls again when a stream opens, and the page only listed them. From the second time a stream opens, the ones the page never saw are played, a turn from its summary. The dealer service ends its stream with the token, at the latest after 30 minutes, and the page waited 10 seconds before it came back, with nothing sent again. Now the page comes back after a second and says the last id it saw (`/staff/events?after=`), and the service first sends what is newer, from its log of 200. The ids start from the time, so they go on after a restart.
+
+Not done: history across reloads stays a non-goal, and a turn that ran while the API's stream was gone is drawn from its summary, without the order and the times of its steps, since the API keeps no steps.
+
 ## The Fabric lab
 
 Decided on 2026-12-15. The owner asked for the lab and its tables in the repository, and the choices below were made by the builder. The guide is [The Fabric lab](fabric-lab.md).

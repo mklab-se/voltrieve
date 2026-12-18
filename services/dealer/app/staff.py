@@ -6,7 +6,7 @@ from collections.abc import AsyncIterator, Awaitable, Callable
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, field_validator
 
@@ -61,19 +61,28 @@ async def writing[T](request: Request, write: Awaitable[T]) -> T:
         raise
 
 
-async def follow(hub: Hub, clock: Callable[[], datetime], expires: int) -> AsyncIterator[str]:
-    """What happens from now on, until the time is up or the hub dropped a reader that was too slow."""
+def sse(name: str, data: dict) -> str:
+    return f"event: {name}\ndata: {json.dumps(data)}\n\n"
+
+
+async def follow(hub: Hub, clock: Callable[[], datetime], expires: int, after: int | None = None) -> AsyncIterator[str]:
+    """What happens from now on, until the time is up or the hub dropped a reader that was too slow.
+
+    A reader that comes back says the last id it saw, and first gets what it missed."""
     end = min(clock() + STREAM_TIME, datetime.fromtimestamp(expires, UTC))
     queue = hub.subscribe()
+    missed = [] if after is None else hub.after(after)  # with the subscribing, so nothing is lost or sent twice
     try:
         yield ": open\n\n"
+        for entry in missed:
+            yield sse("log", entry)
         while (left := (end - clock()).total_seconds()) > 0 and hub.subscribed(queue):
             try:
                 name, data = await asyncio.wait_for(queue.get(), min(left, KEEPALIVE_SECONDS))
             except TimeoutError:
                 yield ": keepalive\n\n"
             else:
-                yield f"event: {name}\ndata: {json.dumps(data)}\n\n"
+                yield sse(name, data)
     finally:
         hub.unsubscribe(queue)
 
@@ -158,9 +167,11 @@ def build_staff_router(data: DealerData) -> APIRouter:
         done(request, "reset", claims)
 
     @router.get("/events")
-    async def events(request: Request, claims: Representative) -> StreamingResponse:
+    async def events(
+        request: Request, claims: Representative, after: Annotated[int | None, Query(ge=0)] = None
+    ) -> StreamingResponse:
         return StreamingResponse(
-            follow(request.app.state.hub, request.app.state.clock, claims.expires),
+            follow(request.app.state.hub, request.app.state.clock, claims.expires, after),
             media_type="text/event-stream",
             headers={"X-Accel-Buffering": "no"},
         )
