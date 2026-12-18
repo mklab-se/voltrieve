@@ -198,8 +198,8 @@ describe("dealer log entries", () => {
   it("draws a door call to the dealer", () => {
     const { c, ready } = collect();
     c.dealer(dealer({}));
-    expect(ready[0].hops.map(short)).toEqual(["ai>dealer:stock_changed", "dealer>.:checked",
-      expect.stringMatching(/^dealer>dpage/), expect.stringMatching(/^dealer>ai/)]);
+    expect(ready[0].hops.map(short)).toEqual(["ai>ddoor:stock_changed", "ddoor>.:checked", "ddoor>dealer:stock_changed",
+      expect.stringMatching(/^dealer>dpage/), "dealer>ddoor:done", "ddoor>ai:done"]);
   });
 
   it("shows the dealer's own door and its check", () => {

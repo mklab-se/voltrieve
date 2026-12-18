@@ -59,7 +59,7 @@ const clientNode = (client: string | undefined): NodeId => CLIENTS[client ?? ""]
 const WHO: Record<NodeId, string> = {
   car: "the car", web: "the website", cli: "the command line", ai: "your own AI", api: "the API", doors: "a door",
   agent: "the agent", foundry: "the model", search: "Azure AI Search", conv: "the conversation",
-  dealer: "the dealer service", dpage: "the dealer page",
+  ddoor: "the dealer door", dealer: "the dealer service", dpage: "the dealer page",
 };
 
 const hop = (from: NodeId, to: NodeId | null, chip: string, title: string, detail: string): Hop =>
@@ -335,11 +335,13 @@ function fromDealer(e: DealerFlowEntry): FlowRequest | null {
   return {
     id, client: "ai", at: e.at, title: `Dealer door: ${e.kind}`, totalMs: null,
     hops: [
-      // The dealer's door is in the dealer service, not in the API with the other doors: the straight path is the true one.
-      hop("ai", "dealer", e.kind, "An AI calls the dealer door", "The dealer service has its own MCP door. The call never passes the API."),
-      hop("dealer", null, "checked", "The dealer door checks", "A person or the dealer's own agent, and its role. The city comes from who it is. It fails closed."),
+      // The dealer's door is in the dealer service, not in the API with the other doors.
+      hop("ai", "ddoor", e.kind, "An AI calls the dealer door", "The dealer service has its own MCP door. The call never passes the API."),
+      hop("ddoor", null, "checked", "The dealer door checks", "A person or the dealer's own agent, and its role. The city comes from who it is. It fails closed."),
+      hop("ddoor", "dealer", e.kind, "Into the dealer service", "The door is part of the service: this step leaves no network."),
       hop("dealer", "dpage", "live log", "The dealer page sees it", "A changed number flashes."),
-      hop("dealer", "ai", "done", "The AI gets the answer", ""),
+      hop("dealer", "ddoor", "done", "Back to the door", ""),
+      hop("ddoor", "ai", "done", "The AI gets the answer", ""),
     ],
   };
 }
