@@ -12,3 +12,11 @@ VITE_ENTRA_TENANT_ID=$TENANT_ID
 VITE_ENTRA_CLIENT_ID=$WEB_CLIENT_ID
 VITE_API_SCOPE=api://$API_CLIENT_ID/access_as_user
 ENV
+# The public sales material that the customer door links to: one picture and the brochure of each car.
+# Copied from data/ at build time, so that there is one copy in git. Only these files become public.
+rm -rf clients/web/public/cars clients/web/public/brochures
+mkdir -p clients/web/public/cars clients/web/public/brochures
+for model in spark lumen ragn fjord atlas; do
+  cp "data/design/images/$model/hero.jpg" "clients/web/public/cars/$model.jpg"
+  cp "data/generated/sales/$model/voltrieve-$model-brochure.pdf" clients/web/public/brochures/
+done

@@ -5,3 +5,7 @@ dist/
 
 # TypeScript build state from tsc -b
 *.tsbuildinfo
+
+# Copied from data/ by hooks/web-prepackage.sh
+public/cars/
+public/brochures/

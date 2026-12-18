@@ -71,9 +71,19 @@ For a dealer's staff (`Dealer.Staff`), or a dealer's own agent that runs without
 
 ### The customer
 
-For a customer (`Customer`), in two ways that can be compared, each a door of its own. `/mcp/customer` gives search, stock, prices, test drives and the approved answers, and the AI thinks by itself. `/mcp/runa` gives one tool, `ask_runa`, and Runa answers. A car cannot be ordered through a door.
+For a customer (`Customer`), in two ways that can be compared, each a door of its own. `/mcp/customer` gives search, stock, prices, test drives, the approved answers and the list of cars, and the AI thinks by itself. `/mcp/runa` gives one tool, `ask_runa`, and Runa answers. A car cannot be ordered through a door.
 
 On eight questions the same model did as well with only these tools as Runa did: the right part numbers, none invented, and both approved texts word for word ([evidence](https://github.com/mklab-se/voltrieve/blob/main/docs/evidence/customer-door.txt)). That is one run, with the model that Runa uses. It says that the tools carry what is needed, not that any AI will do as well.
+
+**The cars, with pictures.** `car_models` gives every model as data: its main facts, a link to a picture and a link to its brochure. It does not rank and it does not lay anything out, so the AI decides which car fits "long road trips" and how to show the list. In ChatGPT the pictures are shown and the brochures are links to click ([evidence](https://github.com/mklab-se/voltrieve/blob/main/docs/evidence/car-list-hosts.txt)). The facts come from the same catalog as the documents, and the files are public on the customer website. This is the one place where a door gives a link ([the decision](decisions.md#the-customer-door-links-to-public-sales-material)). Runa's own clients cannot show a picture yet ([#3](https://github.com/mklab-se/voltrieve/issues/3)).
+
+```mermaid
+flowchart LR
+    AI["The customer's AI<br/>(ChatGPT)"] -- "car_models" --> Door["Customer door<br/>in the API"]
+    Door -- "reads" --> Facts["models.json<br/>from voltrieve.yaml"]
+    Door -- "facts and two links per car" --> AI
+    AI -- "shows the picture,<br/>the person clicks the brochure" --> Site["Customer website<br/>/cars and /brochures, public"]
+```
 
 ## Connect from your AI
 
@@ -174,7 +184,7 @@ A declarative agent with an MCP plugin. Register the client in the Teams develop
 
 - **It can be tricked by what it reads.** So the car door has only harmless functions, the dealer door cannot delete, and delivering needs a yes from a person.
 - **Marks on a tool are no protection.** "Read only" and "destructive" help a harness decide when to ask. The rules are in the code of the door.
-- **It keeps what it got.** Answers land in a chat that Voltrieve does not own, so signed links, names, addresses and chat text are not given.
+- **It keeps what it got.** Answers land in a chat that Voltrieve does not own, so signed links, names, addresses and chat text are not given. The only links given are to public sales material: a picture and the brochure of each car.
 
 ## Add a door or a tool
 

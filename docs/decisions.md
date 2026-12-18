@@ -512,6 +512,16 @@ In demos the map fell behind, and some calls never showed. Four causes were foun
 
 Not done: history across reloads stays a non-goal, and a turn that ran while the API's stream was gone is drawn from its summary, without the order and the times of its steps, since the API keeps no steps.
 
+### The customer door links to public sales material
+
+The customer door gave titles of sources and no links, because a signed link would live on in someone else's chat. Asked for the cars, ChatGPT therefore answered with text only. `car_models` now gives a link to one picture and to the brochure of each car. The links are plain: not signed, open for anyone and without an end. That is right for these files and for nothing else. They are sales material that a carmaker hands out anyway, they are made up, and a link that lives on in a chat gives nobody more than the website does. Every other document keeps its signed link, and no door gives one.
+
+The files are served by the customer website's Static Web App, copied from `data/` when the site is built. The storage account would have needed a public container, against how it is set up. Without the address of the website in its settings the tool gives no links, and still answers.
+
+Three ways to hand over a picture were tried in ChatGPT on 2026-12-18 ([evidence](https://github.com/mklab-se/voltrieve/blob/main/docs/evidence/car-list-hosts.txt)). A link in the data and an MCP resource link both showed the pictures. A picture sent as an image was seen by the model and not shown to the person, and the answer pointed at a picture that was not there. The link in the data is the plainest, and steers the layout the least, so the tool uses it. The tool sends data and no layout: no card and no MCP App.
+
+The facts come from `data/voltrieve.yaml` through `voltrieve-data models`, into a file that ships with the API. A test holds its prices to the dealer service's. The pictures are the 400 kB originals, not smaller copies, to keep the build plain.
+
 ## The Fabric lab
 
 Decided on 2026-12-15. The owner asked for the lab and its tables in the repository, and the choices below were made by the builder. The guide is [The Fabric lab](fabric-lab.md).

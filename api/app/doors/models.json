@@ -1,0 +1,153 @@
+[
+  {
+    "model": "spark",
+    "name": "Voltrieve Spark",
+    "kind": "city car",
+    "tagline": "Small outside, generous inside",
+    "range_km": 310,
+    "battery_kwh": 42,
+    "peak_charge_kw": 95,
+    "drive": [
+      "RWD"
+    ],
+    "boot_l": 310,
+    "highlights": [
+      "turning circle of 9.8 m",
+      "2 ISOFIX seats",
+      "one pedal driving"
+    ],
+    "price_from": {
+      "SE": {
+        "amount": 289000,
+        "currency": "SEK"
+      },
+      "EU": {
+        "amount": 26500,
+        "currency": "EUR"
+      }
+    },
+    "source": "voltrieve-spark-brochure.pdf"
+  },
+  {
+    "model": "lumen",
+    "name": "Voltrieve Lumen",
+    "kind": "hatchback",
+    "tagline": "Light on its feet",
+    "range_km": 455,
+    "battery_kwh": 61,
+    "peak_charge_kw": 135,
+    "drive": [
+      "RWD",
+      "AWD"
+    ],
+    "boot_l": 380,
+    "towing_kg": 750,
+    "highlights": [
+      "frunk of 45 litres",
+      "11 kW onboard charger",
+      "360 camera"
+    ],
+    "price_from": {
+      "SE": {
+        "amount": 379000,
+        "currency": "SEK"
+      },
+      "EU": {
+        "amount": 34500,
+        "currency": "EUR"
+      }
+    },
+    "source": "voltrieve-lumen-brochure.pdf"
+  },
+  {
+    "model": "ragn",
+    "name": "Voltrieve Ragn",
+    "kind": "crossover",
+    "tagline": "Built for the long way round",
+    "range_km": 530,
+    "battery_kwh": 84,
+    "peak_charge_kw": 240,
+    "drive": [
+      "AWD"
+    ],
+    "boot_l": 520,
+    "towing_kg": 1800,
+    "highlights": [
+      "ground clearance of 205 mm",
+      "off road mode",
+      "22 kW onboard charger"
+    ],
+    "price_from": {
+      "SE": {
+        "amount": 549000,
+        "currency": "SEK"
+      },
+      "EU": {
+        "amount": 49900,
+        "currency": "EUR"
+      }
+    },
+    "source": "voltrieve-ragn-brochure.pdf"
+  },
+  {
+    "model": "fjord",
+    "name": "Voltrieve Fjord",
+    "kind": "estate",
+    "tagline": "Room for the whole weekend",
+    "range_km": 575,
+    "battery_kwh": 84,
+    "peak_charge_kw": 240,
+    "drive": [
+      "RWD",
+      "AWD"
+    ],
+    "boot_l": 640,
+    "towing_kg": 2100,
+    "highlights": [
+      "boot of 640 litres",
+      "roof load of 100 kg",
+      "air suspension"
+    ],
+    "price_from": {
+      "SE": {
+        "amount": 529000,
+        "currency": "SEK"
+      },
+      "EU": {
+        "amount": 47900,
+        "currency": "EUR"
+      }
+    },
+    "source": "voltrieve-fjord-brochure.pdf"
+  },
+  {
+    "model": "atlas",
+    "name": "Voltrieve Atlas",
+    "kind": "large SUV",
+    "tagline": "Seven seats, zero compromise",
+    "range_km": 610,
+    "battery_kwh": 112,
+    "peak_charge_kw": 320,
+    "drive": [
+      "AWD"
+    ],
+    "boot_l": 720,
+    "towing_kg": 2500,
+    "highlights": [
+      "seven seats",
+      "3.5 kW vehicle to load outlet",
+      "rear wheel steering"
+    ],
+    "price_from": {
+      "SE": {
+        "amount": 749000,
+        "currency": "SEK"
+      },
+      "EU": {
+        "amount": 67900,
+        "currency": "EUR"
+      }
+    },
+    "source": "voltrieve-atlas-brochure.pdf"
+  }
+]

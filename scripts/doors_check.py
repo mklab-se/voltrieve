@@ -294,6 +294,7 @@ async def customer(bearer: str) -> None:
             ("search_parts", {"query": "wiper blades for Voltrieve Spark"}, "VP-"),
             ("check_car_stock", {"model": "spark"}, "spark"),
             ("car_prices", {"market": "SE"}, ""),
+            ("car_models", {}, "voltrieve-atlas-brochure.pdf"),
             ("approved_answer", {"topic": "battery_emergency"}, "112"),
         ):
             ok, text = await call(c, name, arguments)

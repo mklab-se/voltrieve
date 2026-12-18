@@ -148,3 +148,12 @@ One MCP App on this same tool: a small gallery that a host with MCP Apps draws i
 2. **How many pictures.** One per car (the hero), or three (hero, side, interior)? More pictures are more wow, and more for a host to lay out badly.
 3. **The name.** `car_models`, beside `car_prices` and `check_car_stock`.
 4. **Runa.** Is it fine that the door can show a picture and Runa's own website cannot, until #3 is done?
+
+## What was built, 2026-12-18
+
+Step 0 was run in ChatGPT only, since the owner's demo uses ChatGPT: [the result](../../evidence/car-list-hosts.txt). Way 1, a link in the data, is used. What differs from the design above:
+
+- The file with the facts is `api/app/doors/models.json`, written by `voltrieve-data models`. The parts index does not ship in the API image, as this write-up said.
+- The pictures are the originals as JPEG (`/cars/<model>.jpg`, about 400 kB each), not smaller WebP copies.
+- Each car also has its `highlights`, and `price_from` is for the market that was asked for.
+- Open questions: the public links are decided ([Decisions](../../decisions.md#the-customer-door-links-to-public-sales-material)), one picture per car, the name is `car_models`, and Runa's own clients wait for #3.

@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     api_client_id: str
     agent_backend: str = "loop"
     cors_origins: str = ""  # comma separated list of allowed origins
+    # Where the public sales material is served: the customer website. Empty means that no links are given.
+    public_files_url: str = ""
     log_level: str = "INFO"
     applicationinsights_connection_string: str = ""
     log_analytics_workspace_id: str = ""  # the workspace holding VoltrieveInsights_CL

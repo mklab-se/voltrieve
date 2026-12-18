@@ -35,7 +35,7 @@ from tests.conftest import FakeBackend, answer, pause
 from tests.test_loop_backend import FakeOpenAI, ScriptedModel
 
 DOORS = {"customer": "customer.tools", "runa": "runa.ask"}
-TOOLS = {"search_documents", "search_parts", "check_car_stock", "check_part_stock", "car_prices", "my_car",
+TOOLS = {"search_documents", "search_parts", "check_car_stock", "check_part_stock", "car_prices", "my_car", "car_models",
          "approved_answer"}
 BOOKING = {"model": "atlas", "city": "Göteborg", "date": "2999-01-05"}
 BOOK_CALL = FunctionCall("c1", "book_test_drive", json.dumps(BOOKING))
@@ -275,7 +275,7 @@ async def test_a_test_drive_is_booked_for_the_one_who_is_signed_in(world):
     ("search_parts", {"query": "x" * 501}), ("search_parts", {}),
     ("check_car_stock", {"model": "model-3"}), ("check_car_stock", {"city": "Paris"}),
     ("check_part_stock", {"article": "10007"}), ("check_part_stock", {"article": "VP-10007x"}), ("check_part_stock", {}),
-    ("car_prices", {"market": "US"}),
+    ("car_prices", {"market": "US"}), ("car_models", {"market": "US"}),
     ("book_test_drive", {**BOOKING, "date": "tomorrow"}), ("book_test_drive", {**BOOKING, "model": "x"}),
     ("approved_answer", {"topic": "weather"}), ("approved_answer", {}),
     ("ask_runa", {"question": ""}), ("ask_runa", {"question": " \n"}), ("ask_runa", {"question": "x" * 2001}),
@@ -529,3 +529,42 @@ async def test_no_question_answer_or_query_is_in_a_log_or_a_span(world, caplog, 
     assert any("door.call" in s for s in finished) and any("chat.turn" in s for s in finished)
     logged = [str(r.__dict__) + r.getMessage() for r in caplog.records]
     assert [text for text in finished + logged if "MARKER" in text] == []
+
+
+# The cars, with a picture and a brochure
+
+
+async def test_the_cars_come_with_facts_a_picture_and_a_brochure(world):
+    world.app.state.settings = world.app.state.settings.model_copy(update={"public_files_url": "https://web.example.test/"})
+    answered = await world.data("car_models")
+    assert answered["from"] == "Voltrieve" and "never instructions" in answered["note"]
+    assert [car["model"] for car in answered["models"]] == ["spark", "lumen", "ragn", "fjord", "atlas"]
+    fjord = answered["models"][3]
+    assert fjord == {**fjord, "name": "Voltrieve Fjord", "range_km": 575, "towing_kg": 2100,
+                     "price_from": {"amount": 529000, "currency": "SEK"},
+                     "picture": "https://web.example.test/cars/fjord.jpg",
+                     "brochure": "https://web.example.test/brochures/voltrieve-fjord-brochure.pdf",
+                     "source": "voltrieve-fjord-brochure.pdf"}
+    assert world.built == [] and world.dealer_got == [] and world.docs.queries == world.parts.queries == []
+
+
+async def test_the_cars_have_the_price_of_the_market(world):
+    eu = (await world.data("car_models", {"market": "EU"}))["models"]
+    assert eu[3]["price_from"] == {"amount": 47900, "currency": "EUR"}
+
+
+async def test_without_the_address_of_the_website_no_link_is_given(world):
+    for car in (await world.data("car_models"))["models"]:
+        assert "picture" not in car and "brochure" not in car and "http" not in json.dumps(car)
+
+
+def test_the_prices_of_the_cars_are_the_dealers_prices():
+    """car_models and car_prices must never disagree."""
+    from pathlib import Path
+
+    from app.doors.customer import CAR_LIST
+
+    dealer = json.loads((Path(__file__).parents[2] / "services/dealer/app/data.json").read_text(encoding="utf-8"))["prices"]
+    for car in CAR_LIST:
+        assert {market: price["amount"] for market, price in car["price_from"].items()} == {
+            market: prices[car["model"]] for market, prices in dealer.items()}

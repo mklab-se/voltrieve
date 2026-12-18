@@ -1,0 +1,28 @@
+A picture and a brochure through the customer door: which way a host shows, 2026-12-18.
+Step 0 of docs/superpowers/specs/2026-12-18-car-list-with-pictures-design.md.
+
+Three test tools were deployed to the customer door for the test, and removed after it. Each gave the Fjord and the
+Atlas with the same facts, and handed over the picture and the brochure in its own way. The files were the public ones
+in the repository on GitHub. The owner asked "Use <tool> and show me the cars." in the ChatGPT app on a Mac, signed in,
+each in a new chat. The table is read from the owner's screenshots, which are not kept here: they show the owner's
+other chats.
+
+ChatGPT
+  way                                   picture shown        brochure link   the answer
+  1 a link in the data                  yes, both cars       yes             ChatGPT's own list of facts per car
+  2 an MCP resource link                yes, both cars       yes             the same as way 1
+  3 the picture sent as an image        no                   yes             a comparison table, and the text says that a
+                                                                             picture is "shown above" that is not there
+  The model was Astra Medium in the first run and Astra Light in the other two, so a small difference in the layout may
+  come from the model.
+
+From the scripted client, against the deployed door, the same day
+  test_picture_link       text
+  test_picture_resource   text, and four resource links
+  test_picture_shown      text, and one image
+
+So car_models gives a link in the data (way 1).
+
+Not verified
+  Claude and Microsoft 365 Copilot: not tried. The owner's demo uses ChatGPT.
+  Whether the brochure opens in the browser: the test files on GitHub are sent as a download.
